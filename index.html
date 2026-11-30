@@ -237,6 +237,7 @@ ul.fancy-list li { padding: 7px 20px 7px 0; }
 
 
 
+
 /* ═════ calendar panel ═════ */
 .cal-help { font-size: 13px; color: var(--muted); line-height: 1.6; }
 .cal-months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0; }
@@ -367,6 +368,38 @@ h3,.section{scroll-margin-top:110px}
 html[data-theme="light"] #sq,html[data-theme="light"] #sres{background:#fff;color:#0D1E2B}
 html[data-theme="light"] #rail .rg{color:#3A7A00}
 @media(max-width:1279px){#sbar{width:calc(100vw - 24px);left:12px;transform:none;top:6px}#rail{top:auto!important}}
+
+/* ===== UX v2: rail + search + mobile bar ===== */
+.toc-bar{display:none!important}
+#sbar,#railBtn{display:none!important}
+#rail{position:fixed!important;top:0!important;right:0!important;bottom:0;width:236px!important;max-height:none!important;border-radius:0!important;border:0!important;border-left:1px solid var(--border,rgba(255,255,255,.14))!important;padding:0!important;display:flex!important;flex-direction:column;z-index:500;background:var(--card,#0f1f2c)}
+#rail .r-head{padding:12px;border-bottom:1px solid var(--border,rgba(255,255,255,.12));display:flex;gap:8px;flex:none}
+#sq{flex:1;min-width:0;height:38px;border-radius:10px;border:1px solid var(--border,#456);background:var(--bg,rgba(255,255,255,.05));color:var(--text);padding:0 12px 0 12px;font:inherit;font-size:14px;box-shadow:none}
+#sq:focus{outline:2px solid var(--cyan);outline-offset:1px}
+#rclose{display:none;background:none;border:0;color:var(--text);font-size:20px;cursor:pointer;width:38px}
+#rlist,#sres{flex:1;overflow-y:auto;padding:8px;scrollbar-width:thin;font-size:13px}
+#sres{display:none}
+#rail .rc{padding:8px 10px;font-size:13px}
+#rail .rg{margin:14px 8px 4px;font-size:11px}
+.sr{display:block;padding:10px;border-radius:8px;border:0;border-bottom:1px solid var(--border,rgba(255,255,255,.08));text-decoration:none;color:var(--text)}
+.sr small{color:var(--muted,#9ab);font-size:11px;margin:0}.sr b{color:var(--cyan);font-size:13.5px;margin:2px 0}.sr span{color:var(--muted,#9ab);font-size:12px;display:block}
+.sc{padding:4px 8px 8px;color:var(--muted,#9ab);font-size:12px}
+body{padding-right:236px}
+#mbar,#rscrim{display:none}
+@media(max-width:1359px){
+  body{padding-right:0;padding-top:52px}
+  #mbar{display:flex;position:fixed;top:0;left:0;right:0;height:52px;z-index:450;align-items:center;gap:12px;padding:0 12px;background:var(--card,#0f1f2c);border-bottom:1px solid var(--border,rgba(255,255,255,.14))}
+  #mmenu{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--cyan);background:none;color:var(--text);font:inherit;font-weight:700;font-size:13px;cursor:pointer;flex:none}
+  #mcur{flex:1;min-width:0;font-size:13px;color:var(--muted,#9ab);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #rail{top:auto!important;right:0!important;left:0;bottom:0;width:100%!important;height:78vh;border-radius:16px 16px 0 0!important;border:1px solid var(--border,#456)!important;transform:translateY(105%);transition:transform .25s;box-shadow:0 -8px 30px rgba(0,0,0,.4);display:flex!important}
+  #rail.open{transform:none}
+  #rclose{display:block}
+  #rscrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:480}
+  #rail .rc,#rail .rs a{padding:11px 10px}
+  h3,.section{scroll-margin-top:64px}
+}
+html[data-theme="light"] #rail,html[data-theme="light"] #mbar{background:#fff}
+html[data-theme="light"] #sq{background:#F2F7FB;color:#0D1E2B}
 html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{background:#F6FAFD}
 </style>
 </head>
@@ -2306,43 +2339,47 @@ render();
   (function(){
     var secs=Array.prototype.slice.call(document.querySelectorAll(".section[id]"));
     var rail=document.createElement("nav"); rail.id="rail"; rail.setAttribute("aria-label","ניווט בין פרקים");
-    var map={}, subs={}, lastG=null;
+    rail.innerHTML='<div class="r-head"><input id="sq" type="search" placeholder="חיפוש במחברת" aria-label="חיפוש" autocomplete="off"><button type="button" id="rclose" aria-label="סגירה">✕</button></div><div id="rlist"></div><div id="sres"></div>';
+    var list=rail.querySelector("#rlist"), res=rail.querySelector("#sres"), q=rail.querySelector("#sq");
+    var map={}, subs={}, titles={};
     Array.prototype.forEach.call(document.querySelectorAll(".toc-item"),function(it){
       var id=it.getAttribute("href").slice(1), sec=document.getElementById(id); if(!sec) return;
-      var g=it.getAttribute("data-g");
-      if(g){var gh=document.createElement("div"); gh.className="rg"; gh.textContent=g; rail.appendChild(gh);}
-      var a=document.createElement("a"); a.href="#"+id; a.className="rc"; a.textContent=it.textContent; rail.appendChild(a); map[id]=a;
+      titles[id]=it.textContent; var g=it.getAttribute("data-g");
+      if(g){var gh=document.createElement("div"); gh.className="rg"; gh.textContent=g; list.appendChild(gh);}
+      var a=document.createElement("a"); a.href="#"+id; a.className="rc"; a.textContent=it.textContent; list.appendChild(a); map[id]=a;
       var sl=document.createElement("div"); sl.className="rs"; var n=0;
-      Array.prototype.forEach.call(sec.querySelectorAll("h3"),function(h){
-        if(h.closest("details")) return; if(!h.id) h.id=id+"-s"+(n++);
+      Array.prototype.forEach.call(sec.querySelectorAll("h3"),function(h){ if(h.closest("details")) return; if(!h.id) h.id=id+"-s"+(n++);
         var s=document.createElement("a"); s.href="#"+h.id; s.textContent=h.textContent; sl.appendChild(s); });
-      rail.appendChild(sl); subs[id]=sl;
+      list.appendChild(sl); subs[id]=sl;
     });
     document.body.appendChild(rail);
-    var rb=document.createElement("button"); rb.id="railBtn"; rb.type="button"; rb.textContent="☰ פרקים"; rb.onclick=function(){rail.classList.toggle("open");}; document.body.appendChild(rb);
-    rail.addEventListener("click",function(ev){var a=ev.target.closest("a"); if(!a) return; ev.preventDefault(); var t=document.getElementById(a.getAttribute("href").slice(1)); if(t){window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-120,behavior:"smooth"});} if(window.innerWidth<1280) rail.classList.remove("open");});
+    var mb=document.createElement("div"); mb.id="mbar"; mb.innerHTML='<button type="button" id="mmenu">☰ <span>פרקים וחיפוש</span></button><div id="mcur"></div>'; document.body.appendChild(mb);
+    var sc=document.createElement("div"); sc.id="rscrim"; document.body.appendChild(sc);
+    function open_(v){rail.classList.toggle("open",v); sc.classList.toggle("show",v); if(v) setTimeout(function(){q.focus();},50);}
+    mb.querySelector("#mmenu").onclick=function(){open_(!rail.classList.contains("open"));}; sc.onclick=function(){open_(false);}; rail.querySelector("#rclose").onclick=function(){open_(false);};
+    function go(el){var d=el; while(d){ if(d.tagName==="DETAILS") d.open=true; d=d.parentElement;} var off=window.innerWidth<1360?64:24; window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:"smooth"}); el.classList.add("flash"); setTimeout(function(){el.classList.remove("flash");},2200);}
+    list.addEventListener("click",function(ev){var a=ev.target.closest("a"); if(!a) return; ev.preventDefault(); var t=document.getElementById(a.getAttribute("href").slice(1)); if(t) go(t); if(window.innerWidth<1360) open_(false);});
     var hs=[]; secs.forEach(function(s){Array.prototype.forEach.call(s.querySelectorAll("h3"),function(h){if(!h.closest("details")) hs.push(h);});});
-    function spy(){var y=window.scrollY+100,cur=null; secs.forEach(function(s){if(s.getBoundingClientRect().top+window.scrollY<=y) cur=s.id;});
+    var mcur=mb.querySelector("#mcur");
+    function spy(){var y=window.scrollY+110,cur=null; secs.forEach(function(s){if(s.getBoundingClientRect().top+window.scrollY<=y) cur=s.id;});
       Object.keys(map).forEach(function(k){var on=k===cur; map[k].classList.toggle("on",on); subs[k].classList.toggle("show",on);});
       var curH=null; hs.forEach(function(h){if(h.getBoundingClientRect().top+window.scrollY<=y) curH=h.id;});
-      Array.prototype.forEach.call(rail.querySelectorAll(".rs a"),function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+curH);});
-      if(cur&&map[cur]){var a=rail.querySelector(".rs.show a.on")||map[cur]; var r=a.getBoundingClientRect(),rr=rail.getBoundingClientRect(); if(r.top<rr.top+30||r.bottom>rr.bottom-30) rail.scrollTop+= r.top-rr.top-rr.height/2;}}
+      Array.prototype.forEach.call(list.querySelectorAll(".rs a"),function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+curH);});
+      mcur.textContent=cur?titles[cur]:"";
+      if(cur&&map[cur]&&list.offsetParent){var a=list.querySelector(".rs.show a.on")||map[cur]; var r=a.getBoundingClientRect(),rr=list.getBoundingClientRect(); if(r.top<rr.top+30||r.bottom>rr.bottom-30) list.scrollTop+= r.top-rr.top-rr.height/2;}}
     window.addEventListener("scroll",spy,{passive:true}); spy();
-    /* search */
-    var bar=document.createElement("div"); bar.id="sbar"; bar.innerHTML='<input id="sq" type="search" placeholder="🔍 חיפוש במחברת (סיוע אקדמי, הקפאות, GOOL...)" autocomplete="off"><div id="sres"></div>'; document.body.appendChild(bar);
-    var idx=[]; secs.forEach(function(s){var ch=(document.querySelector('.toc-item[href="#'+s.id+'"]')||{}).textContent||s.id;
-      Array.prototype.forEach.call(s.querySelectorAll(".info-block, details.acc"),function(b){ if(b.parentNode.closest("details")&&b.tagName!=="DETAILS") return;
+    var idx=[]; secs.forEach(function(s){var ch=titles[s.id]||s.id;
+      Array.prototype.forEach.call(s.querySelectorAll(".info-block, details.acc"),function(b){ if(b.tagName!=="DETAILS"&&b.closest("details")) return;
         var h=b.querySelector("h3,summary"); idx.push({ch:ch,h:h?h.textContent.trim():"",el:h||b,t:b.textContent.replace(/\s+/g," ")});});});
-    var q=document.getElementById("sq"),res=document.getElementById("sres");
-    function go(el){var d=el; while(d){ if(d.tagName==="DETAILS") d.open=true; d=d.parentElement;} window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-120,behavior:"smooth"}); el.classList.add("flash"); setTimeout(function(){el.classList.remove("flash");},2200);}
-    q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(); res.innerHTML=""; if(v.length<2){res.style.display="none";return;}
+    q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(); res.innerHTML="";
+      if(v.length<2){res.style.display="none"; list.style.display=""; return;}
+      list.style.display="none"; res.style.display="block";
       var out=[]; idx.forEach(function(r){var i=r.t.toLowerCase().indexOf(v), hh=r.h.toLowerCase().indexOf(v)>=0; if(i>=0||hh) out.push({r:r,i:i,hh:hh});});
-      out.sort(function(a,b){return (b.hh?1:0)-(a.hh?1:0);}); out=out.slice(0,12);
-      if(!out.length){res.innerHTML='<div class="sr">לא נמצאו תוצאות</div>';} 
-      out.forEach(function(o){var d=document.createElement("div"); d.className="sr"; var sn=o.i>=0?o.r.t.substr(Math.max(0,o.i-35),110):""; d.innerHTML="<b></b><span></span><small></small>"; d.children[0].textContent=o.r.ch+" › "+o.r.h; d.children[2].textContent=sn; d.onclick=function(){res.style.display="none"; go(o.r.el);}; res.appendChild(d);});
-      res.style.display="block";});
-    document.addEventListener("click",function(ev){if(!bar.contains(ev.target)) res.style.display="none";});
-    document.addEventListener("keydown",function(ev){if(ev.key==="/"&&document.activeElement.tagName!=="INPUT"){ev.preventDefault();q.focus();}});
+      out.sort(function(a,b){return (b.hh?1:0)-(a.hh?1:0);}); var tot=out.length; out=out.slice(0,15);
+      var c=document.createElement("div"); c.className="sc"; c.textContent=tot?tot+" תוצאות":"לא נמצאו תוצאות"; res.appendChild(c);
+      out.forEach(function(o){var d=document.createElement("a"); d.href="#"; d.className="sr"; var sn=o.i>=0?o.r.t.substr(Math.max(0,o.i-30),90):""; d.innerHTML="<small></small><b></b><span></span>"; d.children[0].textContent=o.r.ch; d.children[1].textContent=o.r.h; d.children[2].textContent=sn;
+        d.onclick=function(ev){ev.preventDefault(); if(window.innerWidth<1360) open_(false); go(o.r.el);}; res.appendChild(d);});});
+    document.addEventListener("keydown",function(ev){ if(ev.key==="/"&&document.activeElement.tagName!=="INPUT"){ev.preventDefault(); if(window.innerWidth<1360) open_(true); else q.focus();} if(ev.key==="Escape"){q.value=""; q.dispatchEvent(new Event("input")); open_(false);} });
   })();
   Array.prototype.forEach.call(document.querySelectorAll(".chk"),function(box){
     var id="atidim_chk_"+box.getAttribute("data-id"), rows=box.querySelectorAll("input"), st={};
