@@ -235,6 +235,8 @@ ul.fancy-list li { padding: 7px 20px 7px 0; }
 
 
 
+
+
 /* ═════ calendar panel ═════ */
 .cal-help { font-size: 13px; color: var(--muted); line-height: 1.6; }
 .cal-months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0; }
@@ -349,6 +351,22 @@ details.acc[open]>summary{border-bottom:1px solid var(--border,rgba(255,255,255,
 @media(min-width:1280px){#rail{display:block}}
 @media(max-width:1279px){#railBtn{display:block}#rail.open{display:block;top:auto;bottom:74px;right:14px;max-height:60vh;width:min(260px,calc(100vw - 28px))}}
 html[data-theme="light"] #rail,html[data-theme="light"] #railBtn{background:#fff;color:#0D1E2B;box-shadow:0 4px 14px rgba(13,30,43,.15)}
+
+#sbar{position:fixed;top:52px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 150px));z-index:400}
+#sq{width:100%;box-sizing:border-box;height:40px;border-radius:20px;border:1px solid var(--border,#456);background:var(--card,#10202e);color:var(--text);padding:0 18px;font:inherit;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#sres{display:none;margin-top:6px;background:var(--card,#10202e);border:1px solid var(--border,#456);border-radius:12px;max-height:60vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.sr{padding:10px 14px;border-bottom:1px solid var(--border,rgba(255,255,255,.1));cursor:pointer;font-size:13px}.sr:hover{background:rgba(51,182,250,.12)}
+.sr b{display:block;color:var(--cyan)}.sr small{display:block;color:var(--muted,#9ab);margin-top:2px}
+.flash{animation:fl 2.2s}@keyframes fl{0%,60%{box-shadow:0 0 0 3px var(--lime,#BBED3C);background:rgba(187,237,60,.15)}100%{box-shadow:none}}
+#rail{top:104px!important;max-height:calc(100vh - 120px)!important}
+#rail .rg{margin:10px 6px 3px;font-size:11px;font-weight:800;letter-spacing:.3px;color:var(--lime,#BBED3C);opacity:.9}
+#rail .rg:first-child{margin-top:2px}
+#rail .rs{display:none;margin:0 10px 4px 0;border-right:2px solid var(--cyan);padding-right:4px}#rail .rs.show{display:block}
+#rail .rs a{font-size:11.5px;padding:4px 8px}#rail .rs a.on{background:none;color:var(--cyan);font-weight:700}
+h3,.section{scroll-margin-top:110px}
+html[data-theme="light"] #sq,html[data-theme="light"] #sres{background:#fff;color:#0D1E2B}
+html[data-theme="light"] #rail .rg{color:#3A7A00}
+@media(max-width:1279px){#sbar{width:calc(100vw - 24px);left:12px;transform:none;top:6px}#rail{top:auto!important}}
 html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{background:#F6FAFD}
 </style>
 </head>
@@ -371,30 +389,30 @@ html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{backgro
 
 <nav class="toc-bar">
   <div class="toc-inner">
-    <a href="#goals" class="toc-item">🎯 תפקיד, יעדים וקריירה</a>
+    <a href="#goals" class="toc-item" data-g="ניהול ותכנון">🎯 תפקיד, יעדים וקריירה</a>
+    <a href="#ifaces" class="toc-item">🤝 ממשקים ואנשי קשר</a>
+    <a href="#team" class="toc-item">👥 שגרות צוות</a>
     <a href="#calendar" class="toc-item">📅 לוח שנה</a>
     <a href="#gantt" class="toc-item">📊 גאנט שנתי</a>
-    <a href="#team" class="toc-item">👥 שגרות צוות</a>
-    <a href="#ifaces" class="toc-item">🤝 ממשקים ואנשי קשר</a>
-    <a href="#opening" class="toc-item">🚀 פתיחת מחזור</a>
+    <a href="#opening" class="toc-item" data-g="פתיחת מחזור">🚀 פתיחת מחזור</a>
     <a href="#screening" class="toc-item">🔍 מיון</a>
     <a href="#campaign" class="toc-item">📣 קמפיין</a>
     <a href="#conference" class="toc-item">🎉 כנס פתיחה</a>
-    <a href="#payments" class="toc-item">💳 תשלומים</a>
-    <a href="#coaching" class="toc-item">🤝 ליווי</a>
-    <a href="#hiring" class="toc-item">🧑‍💼 קליטת עובד</a>
-    <a href="#leaver" class="toc-item">👋 עובד עוזב</a>
-    <a href="#extracu" class="toc-item">🎓 חוץ-אקדמי</a>
-    <a href="#extra2" class="toc-item">🎓 חוץ-אקדמי: ספקים</a>
-    <a href="#exceptions" class="toc-item">⚖️ חריגים</a>
-    <a href="#extensions" class="toc-item">📚 הארכות</a>
     <a href="#yearopen" class="toc-item">🗓️ פתיחת שנה</a>
-    <a href="#partners" class="toc-item">🧩 הכרם ומטרוטק</a>
-    <a href="#donors" class="toc-item">💝 תורמים</a>
+    <a href="#coaching" class="toc-item" data-g="ליווי סטודנטים">🤝 ליווי</a>
+    <a href="#extracu" class="toc-item">🎓 חוץ-אקדמי</a>
+    <a href="#extra2" class="toc-item">🎓 חוץ-אקדמי: גאנט ומסע</a>
+    <a href="#exceptions" class="toc-item">⚖️ חריגים והקפאות</a>
+    <a href="#extensions" class="toc-item">📚 הארכות לימודים</a>
+    <a href="#payments" class="toc-item" data-g="כספים">💳 תשלומים וסיוע אקדמי</a>
     <a href="#budget" class="toc-item">💰 תקציב ורכש</a>
     <a href="#gool" class="toc-item">🎟️ GOOL</a>
+    <a href="#donors" class="toc-item">💝 תורמים</a>
+    <a href="#hiring" class="toc-item" data-g="צוות ועובדים">🧑‍💼 קליטת עובד</a>
+    <a href="#leaver" class="toc-item">👋 עובד עוזב</a>
+    <a href="#partners" class="toc-item" data-g="שותפים ומחקר">🧩 הכרם ומטרוטק</a>
     <a href="#research" class="toc-item">📊 מחקר</a>
-    <a href="#tools" class="toc-item">🔗 כלים</a>
+    <a href="#tools" class="toc-item" data-g="כלים וקבצים">🔗 כלים</a>
     <a href="#files" class="toc-item">📎 קבצים</a>
   </div>
 </nav>
@@ -504,6 +522,187 @@ html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{backgro
     <h3>תיעוד</h3>
     <p style="margin:8px 0">כל השיחות מתועדות במערכת המידע תחת <b>&quot;שיחות השמה&quot;</b>: שיחת החובה בשנה ג&#x27;, התייעצויות, ליווי בתהליכי גיוס והפניות לסימולציה. בכל תיעוד: תאריך וסוג שיחה, סטטוס תעסוקה, מה עלה וצעד המשך, ובהפניה למשרה – החברה והתוצאה.</p>
     </div></details>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="ifaces">
+  <div class="section-header">
+    <div class="section-icon ic-navy">🤝</div>
+    <h2>ממשקים ואנשי קשר</h2>
+  </div>
+  <div class="info-block">
+    <p style="margin:8px 0">כל ממשק מופיע יחד עם אנשי הקשר שלו.</p>
+  </div>
+  <div class="info-block">
+    <h3>הנהלת היחידה והצוות המוביל</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>על מה עובדים ביחד</th></tr></thead><tbody>
+<tr><td>מנהל היחידה</td><td>לטם קופליס</td><td>פגישה שבועית קבועה · תכנית עבודה שנתית · ייעוץ שוטף · תקציבים · אישורים חריגים · ממשקי חוץ ופנים</td></tr>
+<tr><td>מנהלת תחום פדגוגיה</td><td>אסתי מששה הייס</td><td>בניית התוכן והכנסים · הגאנט החוץ-אקדמי · פיתוח פדגוגי</td></tr>
+<tr><td>מנהלת תכנית עתידאים</td><td>מרינה פלג</td><td>תכנית ההנדסאים. ממשק על מיון, תמהיל וקליטה</td></tr>
+<tr><td>מנהלת לוחמים להייטק</td><td>שולי שיר</td><td>ממשק על תמהיל, פתיחת מחזור ואירועים משותפים</td></tr>
+<tr><td>מנהלת התקציבים</td><td>מיטל סגל</td><td>פ.ע אחת לשבועיים · כל המלגות · בניית לוחות תשלומים · תקציב התכנית · אישורי רכש וחשבוניות</td></tr>
+<tr><td>רכזת תפעול, צוות התקציבים</td><td>דנה ברעם</td><td>תשלומים ותלושי שכר. עובדת תחת מיטל. סביב פתיחת מחזור עובדים איתה ועם מיטל</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li>עם לטם: פגישה שבועית. מביאים רשימת נושאים מראש, החלטות שדורשות אישור, וחריגות תקציב</li>
+      <li>עם אסתי: תיאום סביב הכנס, הגאנט החוץ-אקדמי והמפגשים השנתיים</li>
+      <li>עם מיטל: פ.ע אחת לשבועיים, לפני כל הוצאה משמעותית, וסביב פעימות התשלום ובדיקות הציונים וההתנדבות</li>
+      <li>עם מיטל ודנה סביב פתיחת מחזור: משויכי גרוס ופיס, מקום ומינהל סטודנטים</li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>שיווק וקשרי מעסיקים</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
+<tr><td>מנהלת קשרי מעסיקים ושיווק</td><td>שלי סוקולוב</td><td>מפגשי מעסיקים, בניית קמפיין, אסטרטגיה</td></tr>
+<tr><td>רכזת שיווק</td><td>הדר מדמוני</td><td>סושיאל וקמפיין מיקרו: פוסטים, גרפיקות, תזמון</td></tr>
+<tr><td>חברת פרסום</td><td>יונה</td><td>קמפיין דיגיטלי</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li>עיקר העבודה: פתיחת מחזור חדש וכנס הפתיחה</li>
+      <li>פגישה אחת לשבועיים בתקופת הקמפיין</li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>מיון מועמדים</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
+<tr><td>רכזת מיון המועמדים</td><td>הדר הרנשטיין</td><td>מענה לשאלות מועמדים ושיבוצי ראיונות</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li>לפני פתיחת המחזור: הכנת התשתיות (טפסים, בוקינג, מדריך מענה, תבניות מייל)</li>
+      <li>בתקופת פתיחת המחזור (מאי-אוקטובר): עבודה צמודה על קבלת פניות, שיבוץ ראיונות וסטטוסים</li>
+      <li>בסיום: סיכום התהליך והפקת לקחים לשנה הבאה</li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>ארגון הבוגרים</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
+<tr><td>מנהלת ארגון הבוגרים</td><td>כרמל כהן (בחל&quot;ד, מוחלפת ע&quot;י יערית פלטו)</td><td>ממשקי תכנית-בוגרים, אירועים, מעבר מסיימים</td></tr>
+<tr><td>מנהלת קהילת הבוגרים</td><td>איילת בוניבידה (בחל&quot;ד, מוחלפת ע&quot;י איה גלזר)</td><td>פעילויות קהילתיות וחיבורי בוגרים-סטודנטים</td></tr>
+<tr><td>ליווי קריירה, בוגרים</td><td>איה גלזר</td><td>סימולציות, מנחים, השמות</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li>תמונת עתיד: תיאום והכנת הסטודנטים</li>
+      <li>אירוע סיום למסיימים</li>
+      <li>סימולציות בוגרים: בוגרים מתנדבים לסימולציות ראיונות</li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>מערכות מידע</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
+<tr><td>מנהלת מערכות מידע</td><td>יפעת דוידסון</td><td>דשבורדים: מעסיקים, הרשמות, ימי הולדת. פיתוח וייעול, בקשות לדוחות</td></tr>
+<tr><td>איש הקשר הישיר</td><td>דוד כהן</td><td>תקלות שוטפות והכנת המערכת לפתיחת מחזור</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li>עיקר העבודה המשותפת סביב פתיחת מחזור: הכנת המערכת, הרשמות, שיבוצי ראיונות</li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>תפעול ורכש</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
+<tr><td>רכזת תפעול ורכש</td><td>יעל וייטפילד (בחל&quot;ד, מוחלפת ע&quot;י מורן כהן, רכזת התפעול)</td><td>הזמנות רכש שוטפות, קבלות וחשבוניות. לתאם לפני כל הזמנה חדשה</td></tr>
+<tr><td>מנהלת רכש ותפעול</td><td>קרן רוזנצוויג</td><td>מחשבים, רכבים, הסכמי ספקים. פתיחת ספק חדש תמיד דרך קרן</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li>דרישות רכש: טופס הזמנת עבודה (קישורים בפרק תקציב ורכש)</li>
+      <li>העברת חשבוניות למייל הייעודי ומעקב אחרי תשלומים</li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>קשרי תורמים</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
+<tr><td>מנהלת קשרי תורמים</td><td>איילת כרם</td><td>עיתונים עם סיפורי סטודנטים, מפגשי סטודנט-תורם, נבחרת STEP UP. הקשר לאתי לוטן, גייסת כספים פרילנסרית</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li>שיוכי תורמים לסטודנטים בתחילת שנה</li>
+      <li>הפירוט המלא בפרק שיוכי תורמים</li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>שותפים חיצוניים</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>שותף</th><th>ממשק</th><th>איש קשר</th></tr></thead><tbody>
+<tr><td>יוצאים לשינוי (מטרוטק)</td><td>מיון, ועדות, כנס</td><td>אודליה אורון, דור בן דוד, נעמה צור</td></tr>
+<tr><td>מפעל הפיס</td><td>שותף מממן, כנסים</td><td>ארז גרניט</td></tr>
+<tr><td>אתי לוטן</td><td>נבחרת STEP UP + גיוס כספים</td><td>עדכונים שבועיים בתקופת הראיונות</td></tr>
+<tr><td>עולים ביחד</td><td>יוצאי אתיופיה, חשיפות ושיווק</td><td>יסמין</td></tr>
+<tr><td>הכרם</td><td>בנות דרוזיות לתכנית</td><td>הילה פרץ 052-4454445 · הגר אהרון 054-3565565</td></tr>
+<tr><td>צעירי עתידים</td><td>התנדבות סטודנטים בתכניות</td><td>יעל כרמי, תמר דה האן</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="team">
+  <div class="section-header">
+    <div class="section-icon ic-mag">👥</div>
+    <h2>שגרות ניהול צוות</h2>
+  </div>
+  <div class="info-block">
+    <h3>ישיבות צוות</h3>
+    <ul class="fancy-list">
+      <li>ישיבת צוות אחת לשבועיים, ברוטציה של מקוונת ופרונטלית, בגלל העומס של הרכזות במוסדות האקדמיים</li>
+      <li>פ&quot;ע אחת לשבועיים עם כל רכזת, במהלך הסמסטר</li>
+      <li>בחופשת הסמסטר: גיבוש צוותי ועבודה משותפת עם הצוות על תשתיות</li>
+      <li>פברואר: תדירות גבוהה יותר והכשרות צוות</li>
+      <li>ביקורים פיזיים במוסדות</li>
+      <li>מפגשי למידה, לפחות שניים בשנה</li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>משובים</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>מתי</th><th>מה</th></tr></thead><tbody>
+<tr><td>ינואר (חופשת הסמסטר)</td><td>משוב אמצע שנה לרכזות</td></tr>
+<tr><td>יולי (אחרי סיום הסמסטר)</td><td>משוב סוף שנה לרכזות</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li><a href="https://foratidim.sharepoint.com/:x:/s/crmteam/IQAteW8DX6BoToSDxYKgkPPbAVqLcVCExk-R9Ir60AauXUg?clickparams=eyAiWC1BcHBOYW1lIiA6ICJNaWNyb3NvZnQgT3V0bG9vayIsICJYLUFwcFZlcnNpb24iIDogIjE2LjAuMTkzMjguMjAyNDQiLCAiT1MiIDogIldpbmRvd3MiIH0%3D&CID=B03B4248-04F0-413E-9EED-13B80B68563B&wdLOR=c66005135-A9DD-43E2-BBFC-91A765B04D57" target="_blank" style="color:var(--cyan);font-weight:600">🔗 טופס הערכה למנהל/ת</a></li>
+      <li><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=p-cTmrAAiU6_hSN88CK-z-KNzr8amVVFpM7riUgBZl9UNUExRUtWWTE4SVFXWE5YVkFQWDZVNU9KQyQlQCN0PWcu" target="_blank" style="color:var(--cyan);font-weight:600">🔗 טופס הכנה לעובד/ת (Forms)</a></li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>פ&quot;ע</h3>
+    <p style="margin:8px 0">אחת לשבועיים עם כל רכזת, במהלך הסמסטר.</p>
+  </div>
+  <div class="info-block">
+    <h3>גיבוש</h3>
+    <ul class="fancy-list">
+      <li>גיבוש צוותי בחופשת הסמסטר</li>
+      <li>2 מפגשי קפה חיבור ברבעון</li>
+    </ul>
+    <p style="margin:8px 0">הגיבוש הצוותי מתקיים בחופשת הסמסטר, יחד עם העבודה המשותפת על התשתיות.</p>
+  </div>
+  <div class="info-block">
+    <h3>משימות הרכזות בחופשת הסמסטר (בין סמסטר א&#x27; לסמסטר ב&#x27;)</h3>
+    <p style="margin:8px 0">תקופת החופשה היא הזמן לסגור פערים ולהתקדם בעבודה שאין לה מקום בשוטף. זה גם הזמן היחיד בשנה שבו יש לרכזות מנוחה.</p>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תחום</th><th>מה עושים</th></tr></thead><tbody>
+<tr><td>ליווי</td><td>שיחות אישיות של תקופת מבחנים לשנה א&#x27;</td></tr>
+<tr><td>פתיחת מחזור חדש</td><td>גיוס סיירת שיווק: נציג מכל מוסד אקדמי וצירופו לקבוצת הווטסאפ · איתור ימים פתוחים במוסדות, בעיקר במוסדות המובילים</td></tr>
+<tr><td>כנס פתיחה</td><td>תחילת עבודה על כנס הפתיחה של מחזור כ&quot;ו</td></tr>
+<tr><td>תשתיות</td><td>דיווחי התנדבות · גליונות ציונים · סיוע אקדמי</td></tr>
+<tr><td>חריגים</td><td>ועדת חריגים, במידת הצורך</td></tr>
+<tr><td>צוות</td><td>ישיבת צוות אחת לשבועיים · הכשרת AI</td></tr>
+<tr><td>מנוחה</td><td>זמן המנוחה היחיד בשנה</td></tr>
+    </tbody></table>
+    <p style="margin:8px 0">נגזר מהיומן השנתי של המחברת. המשימות האלה בדרך כלל על המנהלת, ובתקופה שהיא בחופשת לידה צריך להחליט מי מבצע אותן.</p>
+    <details class="acc"><summary>משימות המנהלת בינואר-מרץ (חופשת לידה): רשימה לסימון <span class="chk-count" data-for="jan_mar_cover"></span></summary><div class="acc-body"><div class="chk" data-id="jan_mar_cover">
+      <label class="chk-row"><input type="checkbox" data-i="0"><span class="chk-t">תשלום שני ל-GOOL</span><span class="chk-m">5.1 · הפעימה השנייה של ההצעה, באישור מול לטם ואלירן</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="1"><span class="chk-t">בדיקת ממשק סיוע אקדמי וחריגים</span><span class="chk-m">10 בכל חודש · ממשק מדנה: לוודא שכולם משנים א&#x27;-ב&#x27; ושכל חריגה הוצדקה בוועדת חריגים</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="2"><span class="chk-t">פעימת תשלום ינואר</span><span class="chk-m">10.1 · לוודא עמידה בהתנדבות (12/60) ובציונים</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="3"><span class="chk-t">תכנון קמפיין גיוס</span><span class="chk-m">15.1 · מסרים, ניתוח השנה הקודמת, סיירת שיווק</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="4"><span class="chk-t">משוב אמצע שנה לרכזות</span><span class="chk-m">20.1 · טופס הערכה לרכזת וטופס הכנה לעובדת</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="5"><span class="chk-t">גיוס סיירת שיווק</span><span class="chk-m">פברואר · נציג מכל מוסד, כולל נציגות מטרוטק</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="6"><span class="chk-t">הכשרות צוות</span><span class="chk-m">פברואר · ישיבות צוות בתדירות גבוהה יותר</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="7"><span class="chk-t">סגירת קמפיין וגאנט מיון ותשתיות</span><span class="chk-m">5.3 · לפני תחילת העבודה על ההרשמה</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="8"><span class="chk-t">פגישת סטטוס ציונים והתנדבות עם מיטל</span><span class="chk-m">8.3 · חודש לפני פעימת אפריל</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="9"><span class="chk-t">ישיבות החלטה עם יוצאים לשינוי (מטרוטק)</span><span class="chk-m">10.3 · מחזור חדש</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="10"><span class="chk-t">פגישה עם שלי, הדר מדמוני ויונה</span><span class="chk-m">12.3 · אחת לשבועיים בתקופת הקמפיין</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="11"><span class="chk-t">תחילת תזכורות לגליונות ציונים סמסטר א&#x27;</span><span class="chk-m">15.3 · הצוות שולח, דנה מוציאה פלט ציונים והתנדבות</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="12"><span class="chk-t">בדיקת סטטוס מוקפאים (רבעונית)</span><span class="chk-m">20.3 · מה מצבם, האם חוזרים, והאם כולם הוקפאו במערכת</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="13"><span class="chk-t">הפצת שאלון מחקר אמצע</span><span class="chk-m">25.3 · יעד: 95% מילוי</span></label>
+    </div><button type="button" class="chk-reset" data-for="jan_mar_cover">איפוס</button></div></details>
+    <div class="todo">✏️ <strong>להשלים:</strong> מי מחליפה את המנהלת בכל משימה בזמן חופשת הלידה (מחליפה / לטם / רכזת), ובאילו משימות אפשר לדחות.</div>
   </div>
 </section>
 
@@ -652,187 +851,6 @@ html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{backgro
 <tr><td>נוהל פתיחת שנה והפעלת מחזור חדש</td><td style="background:var(--cyan);padding:9px 4px"></td><td style="background:transparent;padding:9px 4px"></td><td style="background:transparent;padding:9px 4px"></td><td style="background:transparent;padding:9px 4px"></td><td style="background:transparent;padding:9px 4px"></td><td style="background:transparent;padding:9px 4px"></td><td style="background:transparent;padding:9px 4px"></td><td style="background:transparent;padding:9px 4px"></td><td style="background:transparent;padding:9px 4px"></td><td style="background:transparent;padding:9px 4px"></td><td style="background:var(--cyan);padding:9px 4px"></td><td style="background:var(--cyan);padding:9px 4px"></td></tr>
     </tbody></table></div>
     <div class="todo">✏️ <strong>להשלים:</strong> הגאנט מבוסס על לוח השנה ועל הנתונים ששמרנו עד כה. מומלץ לצרף כאן גם את קובץ הגאנט המקורי של התכנית ולעדכן את החודשים אם משהו זז.</div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="section" id="team">
-  <div class="section-header">
-    <div class="section-icon ic-mag">👥</div>
-    <h2>שגרות ניהול צוות</h2>
-  </div>
-  <div class="info-block">
-    <h3>ישיבות צוות</h3>
-    <ul class="fancy-list">
-      <li>ישיבת צוות אחת לשבועיים, ברוטציה של מקוונת ופרונטלית, בגלל העומס של הרכזות במוסדות האקדמיים</li>
-      <li>פ&quot;ע אחת לשבועיים עם כל רכזת, במהלך הסמסטר</li>
-      <li>בחופשת הסמסטר: גיבוש צוותי ועבודה משותפת עם הצוות על תשתיות</li>
-      <li>פברואר: תדירות גבוהה יותר והכשרות צוות</li>
-      <li>ביקורים פיזיים במוסדות</li>
-      <li>מפגשי למידה, לפחות שניים בשנה</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>משובים</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>מתי</th><th>מה</th></tr></thead><tbody>
-<tr><td>ינואר (חופשת הסמסטר)</td><td>משוב אמצע שנה לרכזות</td></tr>
-<tr><td>יולי (אחרי סיום הסמסטר)</td><td>משוב סוף שנה לרכזות</td></tr>
-    </tbody></table>
-    <ul class="fancy-list">
-      <li><a href="https://foratidim.sharepoint.com/:x:/s/crmteam/IQAteW8DX6BoToSDxYKgkPPbAVqLcVCExk-R9Ir60AauXUg?clickparams=eyAiWC1BcHBOYW1lIiA6ICJNaWNyb3NvZnQgT3V0bG9vayIsICJYLUFwcFZlcnNpb24iIDogIjE2LjAuMTkzMjguMjAyNDQiLCAiT1MiIDogIldpbmRvd3MiIH0%3D&CID=B03B4248-04F0-413E-9EED-13B80B68563B&wdLOR=c66005135-A9DD-43E2-BBFC-91A765B04D57" target="_blank" style="color:var(--cyan);font-weight:600">🔗 טופס הערכה למנהל/ת</a></li>
-      <li><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=p-cTmrAAiU6_hSN88CK-z-KNzr8amVVFpM7riUgBZl9UNUExRUtWWTE4SVFXWE5YVkFQWDZVNU9KQyQlQCN0PWcu" target="_blank" style="color:var(--cyan);font-weight:600">🔗 טופס הכנה לעובד/ת (Forms)</a></li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>פ&quot;ע</h3>
-    <p style="margin:8px 0">אחת לשבועיים עם כל רכזת, במהלך הסמסטר.</p>
-  </div>
-  <div class="info-block">
-    <h3>גיבוש</h3>
-    <ul class="fancy-list">
-      <li>גיבוש צוותי בחופשת הסמסטר</li>
-      <li>2 מפגשי קפה חיבור ברבעון</li>
-    </ul>
-    <p style="margin:8px 0">הגיבוש הצוותי מתקיים בחופשת הסמסטר, יחד עם העבודה המשותפת על התשתיות.</p>
-  </div>
-  <div class="info-block">
-    <h3>משימות הרכזות בחופשת הסמסטר (בין סמסטר א&#x27; לסמסטר ב&#x27;)</h3>
-    <p style="margin:8px 0">תקופת החופשה היא הזמן לסגור פערים ולהתקדם בעבודה שאין לה מקום בשוטף. זה גם הזמן היחיד בשנה שבו יש לרכזות מנוחה.</p>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תחום</th><th>מה עושים</th></tr></thead><tbody>
-<tr><td>ליווי</td><td>שיחות אישיות של תקופת מבחנים לשנה א&#x27;</td></tr>
-<tr><td>פתיחת מחזור חדש</td><td>גיוס סיירת שיווק: נציג מכל מוסד אקדמי וצירופו לקבוצת הווטסאפ · איתור ימים פתוחים במוסדות, בעיקר במוסדות המובילים</td></tr>
-<tr><td>כנס פתיחה</td><td>תחילת עבודה על כנס הפתיחה של מחזור כ&quot;ו</td></tr>
-<tr><td>תשתיות</td><td>דיווחי התנדבות · גליונות ציונים · סיוע אקדמי</td></tr>
-<tr><td>חריגים</td><td>ועדת חריגים, במידת הצורך</td></tr>
-<tr><td>צוות</td><td>ישיבת צוות אחת לשבועיים · הכשרת AI</td></tr>
-<tr><td>מנוחה</td><td>זמן המנוחה היחיד בשנה</td></tr>
-    </tbody></table>
-    <p style="margin:8px 0">נגזר מהיומן השנתי של המחברת. המשימות האלה בדרך כלל על המנהלת, ובתקופה שהיא בחופשת לידה צריך להחליט מי מבצע אותן.</p>
-    <details class="acc"><summary>משימות המנהלת בינואר-מרץ (חופשת לידה): רשימה לסימון <span class="chk-count" data-for="jan_mar_cover"></span></summary><div class="acc-body"><div class="chk" data-id="jan_mar_cover">
-      <label class="chk-row"><input type="checkbox" data-i="0"><span class="chk-t">תשלום שני ל-GOOL</span><span class="chk-m">5.1 · הפעימה השנייה של ההצעה, באישור מול לטם ואלירן</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="1"><span class="chk-t">בדיקת ממשק סיוע אקדמי וחריגים</span><span class="chk-m">10 בכל חודש · ממשק מדנה: לוודא שכולם משנים א&#x27;-ב&#x27; ושכל חריגה הוצדקה בוועדת חריגים</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="2"><span class="chk-t">פעימת תשלום ינואר</span><span class="chk-m">10.1 · לוודא עמידה בהתנדבות (12/60) ובציונים</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="3"><span class="chk-t">תכנון קמפיין גיוס</span><span class="chk-m">15.1 · מסרים, ניתוח השנה הקודמת, סיירת שיווק</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="4"><span class="chk-t">משוב אמצע שנה לרכזות</span><span class="chk-m">20.1 · טופס הערכה לרכזת וטופס הכנה לעובדת</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="5"><span class="chk-t">גיוס סיירת שיווק</span><span class="chk-m">פברואר · נציג מכל מוסד, כולל נציגות מטרוטק</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="6"><span class="chk-t">הכשרות צוות</span><span class="chk-m">פברואר · ישיבות צוות בתדירות גבוהה יותר</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="7"><span class="chk-t">סגירת קמפיין וגאנט מיון ותשתיות</span><span class="chk-m">5.3 · לפני תחילת העבודה על ההרשמה</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="8"><span class="chk-t">פגישת סטטוס ציונים והתנדבות עם מיטל</span><span class="chk-m">8.3 · חודש לפני פעימת אפריל</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="9"><span class="chk-t">ישיבות החלטה עם יוצאים לשינוי (מטרוטק)</span><span class="chk-m">10.3 · מחזור חדש</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="10"><span class="chk-t">פגישה עם שלי, הדר מדמוני ויונה</span><span class="chk-m">12.3 · אחת לשבועיים בתקופת הקמפיין</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="11"><span class="chk-t">תחילת תזכורות לגליונות ציונים סמסטר א&#x27;</span><span class="chk-m">15.3 · הצוות שולח, דנה מוציאה פלט ציונים והתנדבות</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="12"><span class="chk-t">בדיקת סטטוס מוקפאים (רבעונית)</span><span class="chk-m">20.3 · מה מצבם, האם חוזרים, והאם כולם הוקפאו במערכת</span></label>
-      <label class="chk-row"><input type="checkbox" data-i="13"><span class="chk-t">הפצת שאלון מחקר אמצע</span><span class="chk-m">25.3 · יעד: 95% מילוי</span></label>
-    </div><button type="button" class="chk-reset" data-for="jan_mar_cover">איפוס</button></div></details>
-    <div class="todo">✏️ <strong>להשלים:</strong> מי מחליפה את המנהלת בכל משימה בזמן חופשת הלידה (מחליפה / לטם / רכזת), ובאילו משימות אפשר לדחות.</div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="section" id="ifaces">
-  <div class="section-header">
-    <div class="section-icon ic-navy">🤝</div>
-    <h2>ממשקים ואנשי קשר</h2>
-  </div>
-  <div class="info-block">
-    <p style="margin:8px 0">כל ממשק מופיע יחד עם אנשי הקשר שלו.</p>
-  </div>
-  <div class="info-block">
-    <h3>הנהלת היחידה והצוות המוביל</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>על מה עובדים ביחד</th></tr></thead><tbody>
-<tr><td>מנהל היחידה</td><td>לטם קופליס</td><td>פגישה שבועית קבועה · תכנית עבודה שנתית · ייעוץ שוטף · תקציבים · אישורים חריגים · ממשקי חוץ ופנים</td></tr>
-<tr><td>מנהלת תחום פדגוגיה</td><td>אסתי מששה הייס</td><td>בניית התוכן והכנסים · הגאנט החוץ-אקדמי · פיתוח פדגוגי</td></tr>
-<tr><td>מנהלת תכנית עתידאים</td><td>מרינה פלג</td><td>תכנית ההנדסאים. ממשק על מיון, תמהיל וקליטה</td></tr>
-<tr><td>מנהלת לוחמים להייטק</td><td>שולי שיר</td><td>ממשק על תמהיל, פתיחת מחזור ואירועים משותפים</td></tr>
-<tr><td>מנהלת התקציבים</td><td>מיטל סגל</td><td>פ.ע אחת לשבועיים · כל המלגות · בניית לוחות תשלומים · תקציב התכנית · אישורי רכש וחשבוניות</td></tr>
-<tr><td>רכזת תפעול, צוות התקציבים</td><td>דנה ברעם</td><td>תשלומים ותלושי שכר. עובדת תחת מיטל. סביב פתיחת מחזור עובדים איתה ועם מיטל</td></tr>
-    </tbody></table>
-    <ul class="fancy-list">
-      <li>עם לטם: פגישה שבועית. מביאים רשימת נושאים מראש, החלטות שדורשות אישור, וחריגות תקציב</li>
-      <li>עם אסתי: תיאום סביב הכנס, הגאנט החוץ-אקדמי והמפגשים השנתיים</li>
-      <li>עם מיטל: פ.ע אחת לשבועיים, לפני כל הוצאה משמעותית, וסביב פעימות התשלום ובדיקות הציונים וההתנדבות</li>
-      <li>עם מיטל ודנה סביב פתיחת מחזור: משויכי גרוס ופיס, מקום ומינהל סטודנטים</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>שיווק וקשרי מעסיקים</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
-<tr><td>מנהלת קשרי מעסיקים ושיווק</td><td>שלי סוקולוב</td><td>מפגשי מעסיקים, בניית קמפיין, אסטרטגיה</td></tr>
-<tr><td>רכזת שיווק</td><td>הדר מדמוני</td><td>סושיאל וקמפיין מיקרו: פוסטים, גרפיקות, תזמון</td></tr>
-<tr><td>חברת פרסום</td><td>יונה</td><td>קמפיין דיגיטלי</td></tr>
-    </tbody></table>
-    <ul class="fancy-list">
-      <li>עיקר העבודה: פתיחת מחזור חדש וכנס הפתיחה</li>
-      <li>פגישה אחת לשבועיים בתקופת הקמפיין</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>מיון מועמדים</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
-<tr><td>רכזת מיון המועמדים</td><td>הדר הרנשטיין</td><td>מענה לשאלות מועמדים ושיבוצי ראיונות</td></tr>
-    </tbody></table>
-    <ul class="fancy-list">
-      <li>לפני פתיחת המחזור: הכנת התשתיות (טפסים, בוקינג, מדריך מענה, תבניות מייל)</li>
-      <li>בתקופת פתיחת המחזור (מאי-אוקטובר): עבודה צמודה על קבלת פניות, שיבוץ ראיונות וסטטוסים</li>
-      <li>בסיום: סיכום התהליך והפקת לקחים לשנה הבאה</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>ארגון הבוגרים</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
-<tr><td>מנהלת ארגון הבוגרים</td><td>כרמל כהן (בחל&quot;ד, מוחלפת ע&quot;י יערית פלטו)</td><td>ממשקי תכנית-בוגרים, אירועים, מעבר מסיימים</td></tr>
-<tr><td>מנהלת קהילת הבוגרים</td><td>איילת בוניבידה (בחל&quot;ד, מוחלפת ע&quot;י איה גלזר)</td><td>פעילויות קהילתיות וחיבורי בוגרים-סטודנטים</td></tr>
-<tr><td>ליווי קריירה, בוגרים</td><td>איה גלזר</td><td>סימולציות, מנחים, השמות</td></tr>
-    </tbody></table>
-    <ul class="fancy-list">
-      <li>תמונת עתיד: תיאום והכנת הסטודנטים</li>
-      <li>אירוע סיום למסיימים</li>
-      <li>סימולציות בוגרים: בוגרים מתנדבים לסימולציות ראיונות</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>מערכות מידע</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
-<tr><td>מנהלת מערכות מידע</td><td>יפעת דוידסון</td><td>דשבורדים: מעסיקים, הרשמות, ימי הולדת. פיתוח וייעול, בקשות לדוחות</td></tr>
-<tr><td>איש הקשר הישיר</td><td>דוד כהן</td><td>תקלות שוטפות והכנת המערכת לפתיחת מחזור</td></tr>
-    </tbody></table>
-    <ul class="fancy-list">
-      <li>עיקר העבודה המשותפת סביב פתיחת מחזור: הכנת המערכת, הרשמות, שיבוצי ראיונות</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>תפעול ורכש</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
-<tr><td>רכזת תפעול ורכש</td><td>יעל וייטפילד (בחל&quot;ד, מוחלפת ע&quot;י מורן כהן, רכזת התפעול)</td><td>הזמנות רכש שוטפות, קבלות וחשבוניות. לתאם לפני כל הזמנה חדשה</td></tr>
-<tr><td>מנהלת רכש ותפעול</td><td>קרן רוזנצוויג</td><td>מחשבים, רכבים, הסכמי ספקים. פתיחת ספק חדש תמיד דרך קרן</td></tr>
-    </tbody></table>
-    <ul class="fancy-list">
-      <li>דרישות רכש: טופס הזמנת עבודה (קישורים בפרק תקציב ורכש)</li>
-      <li>העברת חשבוניות למייל הייעודי ומעקב אחרי תשלומים</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>קשרי תורמים</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>תפקיד</th><th>שם</th><th>ממשק</th></tr></thead><tbody>
-<tr><td>מנהלת קשרי תורמים</td><td>איילת כרם</td><td>עיתונים עם סיפורי סטודנטים, מפגשי סטודנט-תורם, נבחרת STEP UP. הקשר לאתי לוטן, גייסת כספים פרילנסרית</td></tr>
-    </tbody></table>
-    <ul class="fancy-list">
-      <li>שיוכי תורמים לסטודנטים בתחילת שנה</li>
-      <li>הפירוט המלא בפרק שיוכי תורמים</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>שותפים חיצוניים</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>שותף</th><th>ממשק</th><th>איש קשר</th></tr></thead><tbody>
-<tr><td>יוצאים לשינוי (מטרוטק)</td><td>מיון, ועדות, כנס</td><td>אודליה אורון, דור בן דוד, נעמה צור</td></tr>
-<tr><td>מפעל הפיס</td><td>שותף מממן, כנסים</td><td>ארז גרניט</td></tr>
-<tr><td>אתי לוטן</td><td>נבחרת STEP UP + גיוס כספים</td><td>עדכונים שבועיים בתקופת הראיונות</td></tr>
-<tr><td>עולים ביחד</td><td>יוצאי אתיופיה, חשיפות ושיווק</td><td>יסמין</td></tr>
-<tr><td>הכרם</td><td>בנות דרוזיות לתכנית</td><td>הילה פרץ 052-4454445 · הגר אהרון 054-3565565</td></tr>
-<tr><td>צעירי עתידים</td><td>התנדבות סטודנטים בתכניות</td><td>יעל כרמי, תמר דה האן</td></tr>
-    </tbody></table>
   </div>
 </section>
 
@@ -1211,122 +1229,33 @@ html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{backgro
 
 <div class="divider"></div>
 
-<section class="section" id="payments">
+<section class="section" id="yearopen">
   <div class="section-header">
-    <div class="section-icon ic-lime">💳</div>
-    <h2>כספים: מלגות, תשלומים ובדיקות עמידה בתנאים</h2>
+    <div class="section-icon ic-navy">🗓️</div>
+    <h2>נוהל פתיחת שנה</h2>
   </div>
   <div class="info-block">
-    <div class="todo">✏️ <strong>להשלים:</strong> יש מודל תשלומים חדש שיעודכן בהמשך. עד אז, מה שכתוב כאן הוא המודל הנוכחי.</div>
+    <p style="margin:8px 0">מה עושים בסוף הקיץ ובתחילת אוקטובר כדי שהשנה החדשה תתחיל מסודרת.</p>
   </div>
   <div class="info-block">
-    <h3>מלגות: שכר לימוד ודמי קיום</h3>
+    <h3>מחזורים קיימים</h3>
     <ul class="fancy-list">
-      <li>סטודנט מועסק: לא מקבל דמי קיום. מקבל רק מלגת שכר לימוד קבועה של 10,000 ₪ בשנה. לפני כל פעימת תשלום מגישים תלושי שכר (לדנה ברעם, רכזת התפעול של צוות התקציבים)</li>
-      <li>סטודנט לא מועסק: מקבל גם דמי קיום וגם שכר לימוד, לפי מודל מדורג לפי שנתון</li>
-    </ul>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>שנה</th><th>דמי קיום חודשיים, סמסטר א&#x27;</th><th>דמי קיום חודשיים, סמסטר ב&#x27;</th><th>שכר לימוד, לא מועסק</th><th>שכר לימוד, מועסק</th></tr></thead><tbody>
-<tr><td>א&#x27;</td><td>1,500 ₪</td><td>1,500 ₪</td><td>10,000 ₪</td><td>10,000 ₪</td></tr>
-<tr><td>ב&#x27;</td><td>1,500 ₪</td><td>750 ₪</td><td>10,000 ₪</td><td>10,000 ₪</td></tr>
-<tr><td>ג&#x27;</td><td>500 ₪</td><td>500 ₪</td><td>7,000 ₪</td><td>10,000 ₪</td></tr>
-<tr><td>ד&#x27;</td><td>0</td><td>0</td><td>5,000 ₪</td><td>10,000 ₪</td></tr>
-    </tbody></table>
-  </div>
-  <div class="info-block">
-    <h3>עקרונות מועדי תשלום</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>סוג תשלום</th><th>עיקרון</th></tr></thead><tbody>
-<tr><td>דמי קיום</td><td>משולמים בכל חודש אי-זוגי עבור החודשיים שקדמו (למשל, יולי משולם עבור מאי-יוני). למשל נובמבר-דצמבר מתקבלים במהלך ינואר</td></tr>
-<tr><td>שכר לימוד</td><td>סמסטר א&#x27;: סביב מרץ. סמסטר ב&#x27;: סוף יולי / תחילת אוגוסט</td></tr>
-    </tbody></table>
-    <ul class="fancy-list">
-      <li>תאריכי עדכון מועסקים שמשפיעים על טבלת התשלומים: 30.12 (סמסטר א&#x27;) ו-31.5 (סמסטר ב&#x27;)</li>
+      <li>הקצאות לגרוס שנה א&#x27;</li>
+      <li>עדכון טפסים לגרוס שנה ב&#x27;</li>
     </ul>
   </div>
   <div class="info-block">
-    <h3>בדיקות עמידה בתנאים מול פעימות התשלום</h3>
-    <p style="margin:8px 0">הבדיקות נעשות לפי הדרישות המופיעות באתר הגאנט שמופץ לסטודנטים (קישור בפרק החוץ-אקדמי): התנדבות 12/60, 40/60 ו-60/60, וממוצע 75.</p>
+    <h3>הפעלת המחזור החדש במערכת</h3>
     <ol style="padding-right:22px;line-height:1.9;font-size:14px">
-      <li>הצוות שולח לסטודנטים תזכורות להעלאת גליונות ציונים בסוף סמסטר: לסמסטר א&#x27; החל מאמצע מרץ, ולסמסטר ב&#x27; החל מאוקטובר</li>
-      <li>דנה מוציאה את הפלט של הציונים ושעות ההתנדבות</li>
-      <li>מיטל ואני בודקות, אחת לתקופה שנקבעה מראש (ראו טבלה בהמשך)</li>
-      <li>דיון משותף: לטם, אני ומיטל</li>
+      <li>אישור ניהול חשבון לכל סטודנט</li>
+      <li>בדיקה שתעודות הזהות תקינות</li>
+      <li>חתימה על ההסכם המקוון בדוקסי</li>
     </ol>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>בדיקה</th><th>מתי נבדק</th><th>מול איזו פעימה</th></tr></thead><tbody>
-<tr><td>התנדבות</td><td>דצמבר: 12 שעות מתוך 60</td><td>פעימת ינואר</td></tr>
-<tr><td>התנדבות</td><td>מרץ: 40 שעות מתוך 60</td><td>פעימת אפריל</td></tr>
-<tr><td>התנדבות</td><td>יוני: 60 מתוך 60</td><td>פעימת יוני</td></tr>
-<tr><td>ציונים</td><td>דצמבר: על סמסטר ב&#x27; של השנה הקודמת</td><td>פעימת ינואר</td></tr>
-<tr><td>ציונים</td><td>יוני: על סמסטר א&#x27;</td><td>פעימת יולי</td></tr>
-    </tbody></table>
     <ul class="fancy-list">
-      <li>75 ממוצע הוא ממוצע קבוצתי, לא מינימום לכל סטודנט</li>
-      <li>חריגות מגיעות לוועדת חריגים חודשית (ראו פרק ועדות חריגים)</li>
+      <li>הסכם דיגיטלי נשלח באוגוסט–ספטמבר, ויעד החיתום הוא 100%</li>
+      <li>סטודנטים שלא חתמו ממשיכים להיות מטופלים ע&quot;י הרכזת עד לחתימה</li>
     </ul>
-    <div class="todo">✏️ <strong>להשלים:</strong> איפה מעלים גליונות ציונים, ואיך מתעדים את תוצאות הבדיקה ומעבירים למיטל.</div>
-  </div>
-  <div class="info-block">
-    <h3>מרום ומנהל סטודנטים</h3>
-    <ul class="fancy-list">
-      <li>הסטודנטים האלה כבר לא מקוזזים על ידינו בתשלומים</li>
-      <li>הם עדיין חייבים לנו שעות התנדבות, ואנחנו ממשיכים לעקוב אחריהן</li>
-      <li>באוקטובר מסמנים במערכת מי משתייך למרום ולמנהל סטודנטים</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>אנייר</h3>
-    <ul class="fancy-list">
-      <li>אנייר היא מלגת שכר לימוד לסטודנטים מרקעים קשים בטכניון</li>
-      <li>אנחנו כבר לא מקבלים לתכנית סטודנטים כאלה, בגלל כפל זהויות בין התכניות: יש להם מעונות בטכניון, רכזת, פעילויות ועוד</li>
-    </ul>
-    <div class="todo">✏️ <strong>להשלים:</strong> הכללים לסטודנטים מרום ומנהל סטודנטים שהם מועסקים, ומה קורה עם סטודנט שכבר בתכנית ומקבל אנייר.</div>
-  </div>
-  <div class="info-block">
-    <h3>פיס וקרן גרוס</h3>
-    <ul class="fancy-list">
-      <li>שנים א&#x27;-ב&#x27; בדרך כלל ממומנות על ידי פיס, כי ברוב המקרים הן לא מועסקות</li>
-      <li>בפיס מתבצעת בדיקת נדגמים אחת לשנה</li>
-      <li>בגרוס מוגדרים בתחילת השנה כל התנאים וההתאמות לכל מועמד</li>
-    </ul>
-  </div>
-  <div class="info-block">
-    <h3>הודעה לסטודנטים בתחילת שנה: קרן גרוס</h3>
-    <h3 style="margin-top:14px">נוסח ההודעה</h3><div class="msg-box">אנו נערכים להגשתך לקרן גרוס עבור מלגה מקרן גרוס. ככל שביצעת משיכה מהפיקדון הצבאי בסך 4,000 ₪ ומעלה, ובכדי שנוכל להתחיל את הגשת הבקשה, יש להחזיר למייל זה את המסמכים הבאים:
-1. הערכת מפקד: אישור רשמי
-2. אישור משיכה וסטטוס מפיקדון צבאי
-3. צילום ת.ז. + ספח
-4. אישור ניהול חשבון בנק
-5. אישור לימודים, מודפס מתאריך מסוים
-6. אישור מערכת המסכם סה&quot;כ שעות לימודים, מודפס מתאריך מסוים
-חשוב להדגיש: אין צורך ברישום, הכל מתבצע דרך עתידים לתעשייה.</div>
-  </div>
-  <div class="info-block">
-    <h3>מענק הצטיידות (2,500 ₪)</h3>
-    <p style="margin:8px 0">במהלך אוקטובר מתבצעת עבודה מול הנהלת חשבונות לפתיחת המענק: הסכמים, אישורי ניהול חשבון בנק ותעודות זהות עם ספחים.</p>
-  </div>
-  <div class="info-block">
-    <h3>סיוע אקדמי</h3>
-    <ul class="fancy-list">
-      <li>סטודנטים בשנים א&#x27;-ב&#x27; זכאים להחזר של עד 600 ₪ בשנה עבור שיעורים פרטיים, מרתונים לימודיים וכדומה</li>
-      <li>אבחון: החזר של עד 800 ₪ לשנים א&#x27;-ב&#x27;</li>
-      <li>הנתונים נגזרים ממערכת דיינמיקס</li>
-    </ul>
-    <p style="margin:8px 0">בדרך כלל ב-10 לחודש דנה שולחת ממשק לתשלום של הסיוע האקדמי והחריגים. תפקיד מנהלת התכנית לוודא, לפני האישור:</p>
-    <ul class="fancy-list">
-      <li>שכל הנכללים בממשק הם סטודנטים משנים א&#x27; וב&#x27;</li>
-      <li>שלמי שיש חריגה (שנה אחרת, חריגה מהסכום וכו&#x27;) היא הוצדקה בוועדת חריגים</li>
-      <li>שיש הצדקה מתועדת לכל חריג, למשל החלטת ועדה או אישור מיוחד</li>
-    </ul>
-    <div class="todo">✏️ <strong>להשלים:</strong> למי מחזירים את האישור אחרי הבדיקה (דנה / מיטל).</div>
-  </div>
-  <div class="info-block">
-    <h3>לוח התשלומים של הסטודנט</h3>
-    <ul class="fancy-list">
-      <li>לוח התשלומים הוא קובץ אקסל שבו רשומים גם קיזוזי פיס או גרוס</li>
-      <li>צבע כחול בטבלה: דמי קיום שמגולמים בסכום ה-10,000 ₪ שמתקבלים מפיס ביולי. הם לא מתקבלים לפי הלוגיקה הרגילה (אחת לחודשיים) אלא בפעימה מרוכזת אחת ביולי</li>
-      <li>צבע סגול: תשלומים שמתקבלים מקרן חיצונית ישירות לחשבון הבנק של הסטודנט</li>
-      <li>לא כל לוחות התשלומים דומים. הם תלויים במקורות המימון של כל תוכנית וסטודנט</li>
-    </ul>
-    <div class="todo">✏️ <strong>להשלים:</strong> קובץ לוח התשלומים לדוגמה (פיס/גרוס).</div>
+    <div class="todo">✏️ <strong>להשלים:</strong> מי אחראי על כל שלב (רכזות, מערכות מידע, תפעול), ומועדי היעד.</div>
   </div>
 </section>
 
@@ -1350,86 +1279,6 @@ html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{backgro
     <ul class="fancy-list">
       <li><a href="https://atidim-1.github.io/Academic/" target="_blank" style="color:var(--cyan);font-weight:600">🔗 הגאנט החוץ-אקדמי (מודל הליווי לפי שנה)</a></li>
     </ul>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="section" id="hiring">
-  <div class="section-header">
-    <div class="section-icon ic-mag">🧑‍💼</div>
-    <h2>קליטת עובד: גיוס, הגדרת תפקיד וקליטה</h2>
-  </div>
-  <div class="info-block">
-    <p style="margin:8px 0">התהליך כשצריך לגייס רכזת או רכז חדש, או להחליף רכזת: מהחלטה ועד חפיפה וקליטה בצוות.</p>
-  </div>
-  <div class="info-block">
-    <h3>הגדרת התפקיד: רכז.ת ליווי סטודנטים (תפקיד שטח)</h3>
-    <p style="margin:8px 0">רכז.ת הסטודנטים אחראי.ת על ליווי הסטודנטים להצלחה בלימודי הנדסה או מדעים ועל שילובם במשרות סטודנט בחברות מתאימות: תמיכה אישית, הנחיה קבוצתית וסיוע בהתמודדות עם אתגרים. הרכז.ת מעורב.ת גם במיון המועמדים, בראיונות ובתכנית הפדגוגית החוץ-אקדמית, ושומר.ת על קשר עם המוסדות האקדמיים.</p>
-    <ul class="fancy-list">
-      <li>ליווי הסטודנטים להצלחה בלימודים ובהשתלבות במשרות סטודנט</li>
-      <li>מענים כלכליים ואישיים במסגרת האפשרויות בעמותה ובקרב שותפים, בהתאם למעקב ציונים וביצוע שעות התנדבות</li>
-      <li>מעורבות בגיוס והובלת מיון המועמדים: ראיונות, מיון על בסיס טופס הרשמה, ערוצי תקשורת לגיוס מועמדים</li>
-      <li>השתתפות בתכנון ובהוצאה לפועל של התכנית הפדגוגית החוץ-אקדמית</li>
-      <li>שימור קשר שוטף עם נציגי המוסדות האקדמיים</li>
-      <li>פעילויות שיווק כחלק מפתיחת מחזור: ירידי מלגות ולימודים, כנסי משתחררים, רשתות חברתיות</li>
-      <li>השתתפות בכתיבת תכנית עבודה שנתית וגאנט פעילות, בחיבור לגיוס התורמים של העמותה</li>
-    </ul>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>נושא</th><th>מה נדרש</th></tr></thead><tbody>
-<tr><td>מאפיינים אישיים</td><td>יחסי אנוש מעולים; רגישות והתאמת מענים במצבים מורכבים; אחריות, שקיפות ועבודה עצמאית; הבעה טובה בעל פה ובכתב; תכנון, ירידה לפרטים וריבוי משימות; גמישות; אוריינטציה דיגיטלית טובה מאוד</td></tr>
-<tr><td>ניסיון</td><td>חובה: ליווי אישי וקבוצתי. יתרון: ליווי סטודנטים, הכרות עם שוק העבודה ב-STEM והשמות, עבודה עם מוסדות אקדמיים</td></tr>
-<tr><td>דרישות טכניות</td><td>אוריינטציה דיגיטלית, רישיון נהיגה</td></tr>
-<tr><td>פרטי משרה</td><td>משרה מלאה, עבודה היברדית (בית, משרדי העמותה, המוסדות), רכב צמוד</td></tr>
-<tr><td>כפיפות</td><td>ישירה ומקצועית למנהלת התכנית (כולל משוב שנתי, פיתוח מקצועי, שכר ותגמולים)</td></tr>
-    </tbody></table>
-    <p style="margin:8px 0">ממשקים עיקריים של התפקיד: רכזות הסטודנטים המקבילות, יחידת הכספים והתפעול, יחידת קשרי מעסיקים והשמה, רכזת המועמדים, קשרי תורמים, נציגי המוסדות האקדמיים, ורכזי עתידים מתכניות מקבילות במוסדות.</p>
-  </div>
-  <div class="info-block">
-    <h3>תהליך הגיוס</h3>
-    <ol style="padding-right:22px;line-height:1.9;font-size:14px">
-      <li>אישור תקן: מול לטם (מנהל היחידה)</li>
-      <li>הגדרת התפקיד: עדכון תיאור התפקיד שלמעלה לפי הצורך (אזור, מוסדות)</li>
-      <li>העבודה מול ענת ממשאבי אנוש: הגיוס נעשה בעבודה משותפת עם ענת ממשאבי אנוש (חלוקת העבודה המדויקת תושלם בתיבה למטה)</li>
-      <li>ראיונות: סינון ראשוני, ראיון מקצועי עם מנהלת התכנית, ושיחה עם מנהל היחידה</li>
-      <li>קבלת החלטה והצעה, דרך משאבי אנוש</li>
-      <li>חפיפה: תכנית חפיפה לעובדת החדשה, בהובלת הרכזת היוצאת או מנהלת התכנית</li>
-    </ol>
-    <div class="todo">✏️ <strong>להשלים:</strong> פירוט העבודה מול ענת: שם משפחה ופרטי קשר, אילו שלבים היא מבצעת ואילו המנהלת, איפה המשרה מתפרסמת, ומי בצוות הראיונות.</div>
-  </div>
-  <div class="info-block">
-    <h3>קליטת העובד החדש</h3>
-    <ol style="padding-right:22px;line-height:1.9;font-size:14px">
-      <li>מחברת חפיפה לעובד נכנס: תיק החפיפה של עתידים לתעשייה ולהייטק. כולל צ&#x27;ק-ליסט לשבוע הראשון, פגישות היכרות, תיאור התפקיד, לוח שנה, תשלומים, ועדות, שיחות אישיות, מערכת המידע וקהילות ווטסאפ</li>
-      <li>ציוד וגישות: מחשב, פלאפון, רכב צמוד, הרשאות במערכות, קבוצות ווטסאפ ותיבת דואר (בתיאום עם התפעול)</li>
-      <li>הכנסת זימון יום הולדת של העובד ליומן של היחידה</li>
-      <li>פגישות היכרות עם בעלי התפקידים, שבועיים-שלושה אחרי הכניסה לתפקיד</li>
-    </ol>
-    <ul class="fancy-list">
-      <li><a href="https://atidim-1.github.io/white-onboarding-atidim/" target="_blank" style="color:var(--cyan);font-weight:600">🔗 תיק חפיפה לעובד נכנס (אתר)</a></li>
-    </ul>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="section" id="leaver">
-  <div class="section-header">
-    <div class="section-icon ic-lime">👋</div>
-    <h2>נוהל עובד עוזב</h2>
-  </div>
-  <div class="info-block">
-    <p style="margin:8px 0">מה עושים כשרכזת או עובד בצוות מסיימים את תפקידם, כדי שלא יישאר ציוד פתוח, ושהידע לא ילך איתם.</p>
-    <ol style="padding-right:22px;line-height:1.9;font-size:14px">
-      <li>החזרת מכשירים: לוודא שהוחזרו הפלאפון והמחשב הנייד, וכל ציוד אחר שנמסר. התיאום מול קרן רוזנצוויג (תפעול ורכש)</li>
-      <li>החזרת רכב: לוודא שהרכב הצמוד הוחזר. התיאום מול קרן רוזנצוויג</li>
-      <li>פלאפון: החזרת המכשיר וסגירת הקו או העברתו, בתיאום עם התפעול</li>
-      <li>מילוי מחברת חפיפה: העובד העוזב עובר על מחברת החפיפה של התפקיד ומתאים אותה: המוסדות שלו, אנשי הקשר, הסטודנטים, קישורים ועדכונים שוטפים. לשם כך יש תבנית וורד להורדה ולמילוי (למטה)</li>
-      <li>מסירת גישות: סגירת הרשאות במערכות, SharePoint, קבוצות ווטסאפ ותיבת הדואר, והעברת הבעלות על קבצים</li>
-      <li>הסרת זימון יום ההולדת של העובד מיומן היחידה</li>
-      <li>שיחת סיום: סיכום פתוחים ותודה, לפני היום האחרון</li>
-    </ol>
-    <p style="margin:10px 0"><a href="leaver_handover_template.docx" download style="color:var(--cyan);font-weight:700">📎 תבנית וורד למילוי: חפיפת רכזת עוזבת</a></p>
-    <div class="todo">✏️ <strong>להשלים:</strong> טופס סיום העסקה של העמותה, מי מנהל את הרשימה (התכנית או משאבי אנוש), והמועד האחרון להחזרת ציוד.</div>
   </div>
 </section>
 
@@ -1658,170 +1507,122 @@ html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{backgro
 
 <div class="divider"></div>
 
-<section class="section" id="yearopen">
+<section class="section" id="payments">
   <div class="section-header">
-    <div class="section-icon ic-navy">🗓️</div>
-    <h2>נוהל פתיחת שנה</h2>
+    <div class="section-icon ic-lime">💳</div>
+    <h2>כספים: מלגות, תשלומים ובדיקות עמידה בתנאים</h2>
   </div>
   <div class="info-block">
-    <p style="margin:8px 0">מה עושים בסוף הקיץ ובתחילת אוקטובר כדי שהשנה החדשה תתחיל מסודרת.</p>
+    <div class="todo">✏️ <strong>להשלים:</strong> יש מודל תשלומים חדש שיעודכן בהמשך. עד אז, מה שכתוב כאן הוא המודל הנוכחי.</div>
   </div>
   <div class="info-block">
-    <h3>מחזורים קיימים</h3>
+    <h3>מלגות: שכר לימוד ודמי קיום</h3>
     <ul class="fancy-list">
-      <li>הקצאות לגרוס שנה א&#x27;</li>
-      <li>עדכון טפסים לגרוס שנה ב&#x27;</li>
+      <li>סטודנט מועסק: לא מקבל דמי קיום. מקבל רק מלגת שכר לימוד קבועה של 10,000 ₪ בשנה. לפני כל פעימת תשלום מגישים תלושי שכר (לדנה ברעם, רכזת התפעול של צוות התקציבים)</li>
+      <li>סטודנט לא מועסק: מקבל גם דמי קיום וגם שכר לימוד, לפי מודל מדורג לפי שנתון</li>
+    </ul>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>שנה</th><th>דמי קיום חודשיים, סמסטר א&#x27;</th><th>דמי קיום חודשיים, סמסטר ב&#x27;</th><th>שכר לימוד, לא מועסק</th><th>שכר לימוד, מועסק</th></tr></thead><tbody>
+<tr><td>א&#x27;</td><td>1,500 ₪</td><td>1,500 ₪</td><td>10,000 ₪</td><td>10,000 ₪</td></tr>
+<tr><td>ב&#x27;</td><td>1,500 ₪</td><td>750 ₪</td><td>10,000 ₪</td><td>10,000 ₪</td></tr>
+<tr><td>ג&#x27;</td><td>500 ₪</td><td>500 ₪</td><td>7,000 ₪</td><td>10,000 ₪</td></tr>
+<tr><td>ד&#x27;</td><td>0</td><td>0</td><td>5,000 ₪</td><td>10,000 ₪</td></tr>
+    </tbody></table>
+  </div>
+  <div class="info-block">
+    <h3>עקרונות מועדי תשלום</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>סוג תשלום</th><th>עיקרון</th></tr></thead><tbody>
+<tr><td>דמי קיום</td><td>משולמים בכל חודש אי-זוגי עבור החודשיים שקדמו (למשל, יולי משולם עבור מאי-יוני). למשל נובמבר-דצמבר מתקבלים במהלך ינואר</td></tr>
+<tr><td>שכר לימוד</td><td>סמסטר א&#x27;: סביב מרץ. סמסטר ב&#x27;: סוף יולי / תחילת אוגוסט</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li>תאריכי עדכון מועסקים שמשפיעים על טבלת התשלומים: 30.12 (סמסטר א&#x27;) ו-31.5 (סמסטר ב&#x27;)</li>
     </ul>
   </div>
   <div class="info-block">
-    <h3>הפעלת המחזור החדש במערכת</h3>
+    <h3>בדיקות עמידה בתנאים מול פעימות התשלום</h3>
+    <p style="margin:8px 0">הבדיקות נעשות לפי הדרישות המופיעות באתר הגאנט שמופץ לסטודנטים (קישור בפרק החוץ-אקדמי): התנדבות 12/60, 40/60 ו-60/60, וממוצע 75.</p>
     <ol style="padding-right:22px;line-height:1.9;font-size:14px">
-      <li>אישור ניהול חשבון לכל סטודנט</li>
-      <li>בדיקה שתעודות הזהות תקינות</li>
-      <li>חתימה על ההסכם המקוון בדוקסי</li>
+      <li>הצוות שולח לסטודנטים תזכורות להעלאת גליונות ציונים בסוף סמסטר: לסמסטר א&#x27; החל מאמצע מרץ, ולסמסטר ב&#x27; החל מאוקטובר</li>
+      <li>דנה מוציאה את הפלט של הציונים ושעות ההתנדבות</li>
+      <li>מיטל ואני בודקות, אחת לתקופה שנקבעה מראש (ראו טבלה בהמשך)</li>
+      <li>דיון משותף: לטם, אני ומיטל</li>
     </ol>
-    <ul class="fancy-list">
-      <li>הסכם דיגיטלי נשלח באוגוסט–ספטמבר, ויעד החיתום הוא 100%</li>
-      <li>סטודנטים שלא חתמו ממשיכים להיות מטופלים ע&quot;י הרכזת עד לחתימה</li>
-    </ul>
-    <div class="todo">✏️ <strong>להשלים:</strong> מי אחראי על כל שלב (רכזות, מערכות מידע, תפעול), ומועדי היעד.</div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="section" id="partners">
-  <div class="section-header">
-    <div class="section-icon ic-cyan">🧩</div>
-    <h2>שותפויות: הכרם ומטרוטק</h2>
-  </div>
-  <div class="info-block">
-    <h3>הכרם: שותפות פנימית עם תכנית שירות לאומי לנשים דרוזיות</h3>
-    <p style="margin:8px 0">הכרם היא תכנית שירות לאומי בטחוני, בשיתוף משרד הביטחון, לנשים דרוזיות בדלית אל כרמל, עם דגש על תפקידי טכנולוגיה (חומרה ותוכנה). המטרה: לקלוט את הבנות בתום השירות אל תכניות עתידים, ובהן עתידים לתעשייה ולהייטק.</p>
-    <p style="margin:8px 0">השותפות עדיין בהקמה. הכיוון: קליטת הבנות (כולל מיון), מעקב אחריהן, ושילובן בהתנדבות בתכנית הכרם כסטודנטיות בעתידים לתעשייה ולהייטק. קולטים בנות בלבד, במסגרת הפרופיל של עתידים, עם מידה של גמישות.</p>
-  </div>
-  <div class="info-block">
-    <h3>אנשי קשר: הכרם</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>שם</th><th>טלפון</th><th>תפקיד</th></tr></thead><tbody>
-<tr><td>הילה פרץ</td><td>052-4454445</td><td>אשת קשר בשותפות הכרם</td></tr>
-<tr><td>הגר אהרון</td><td>054-3565565</td><td>אשת קשר בשותפות הכרם</td></tr>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>בדיקה</th><th>מתי נבדק</th><th>מול איזו פעימה</th></tr></thead><tbody>
+<tr><td>התנדבות</td><td>דצמבר: 12 שעות מתוך 60</td><td>פעימת ינואר</td></tr>
+<tr><td>התנדבות</td><td>מרץ: 40 שעות מתוך 60</td><td>פעימת אפריל</td></tr>
+<tr><td>התנדבות</td><td>יוני: 60 מתוך 60</td><td>פעימת יוני</td></tr>
+<tr><td>ציונים</td><td>דצמבר: על סמסטר ב&#x27; של השנה הקודמת</td><td>פעימת ינואר</td></tr>
+<tr><td>ציונים</td><td>יוני: על סמסטר א&#x27;</td><td>פעימת יולי</td></tr>
     </tbody></table>
     <ul class="fancy-list">
-      <li>אירועים משותפים בנבחרת STEP UP (למשל אירוע נבחרת בוויקס, דצמבר 2024)</li>
-      <li>כל שנה: שיחה עם הכרם לגבי המועמדות למחזור הקרוב</li>
-      <li>יעד תמהיל: 6.5% בני העדה הדרוזית (כ-15 משתתפים)</li>
+      <li>75 ממוצע הוא ממוצע קבוצתי, לא מינימום לכל סטודנט</li>
+      <li>חריגות מגיעות לוועדת חריגים חודשית (ראו פרק ועדות חריגים)</li>
     </ul>
-    <p style="margin:8px 0">בנות הכרם עוברות את אותו תהליך קליטה כמו כל משתתף בתכנית (הרשמה, מיון, ועדת קבלה).</p>
+    <div class="todo">✏️ <strong>להשלים:</strong> איפה מעלים גליונות ציונים, ואיך מתעדים את תוצאות הבדיקה ומעבירים למיטל.</div>
   </div>
   <div class="info-block">
-    <h3>מטרוטק: בוגרי חינוך חרדי, יחד עם יוצאים לשינוי</h3>
-    <p style="margin:8px 0">מטרוטק היא שותפות עם עמותת יוצאים לשינוי. הבוגרים נקלטים בעתידים לתעשייה ולהייטק במודל תשלום שונה (גבוה יותר), ושכר הלימוד שלהם משולם על ידי עתידים. הם משתתפים גם בתוכן החוץ-אקדמי: סיורים, מפגשים מוסדיים וסדנאות. נספרים בנפרד ממסלול עתידים הרגיל.</p>
+    <h3>מרום ומנהל סטודנטים</h3>
     <ul class="fancy-list">
-      <li>בניית מאגר מענים, קבוצות חשיבה, מפגשי סטודנטים וחיבור לספקים</li>
-      <li>דיוק המענים לסטודנטים לאורך השנה</li>
-      <li>שיווק משותף לקראת פתיחת מחזור</li>
-      <li>יעד תמהיל: כ-45 משתתפים</li>
-      <li>דגש מאתי לוטן: חרדים רק עם שירות צבאי או פטור רפואי אמיתי</li>
+      <li>הסטודנטים האלה כבר לא מקוזזים על ידינו בתשלומים</li>
+      <li>הם עדיין חייבים לנו שעות התנדבות, ואנחנו ממשיכים לעקוב אחריהן</li>
+      <li>באוקטובר מסמנים במערכת מי משתייך למרום ולמנהל סטודנטים</li>
     </ul>
   </div>
   <div class="info-block">
-    <h3>אנשי קשר: מטרוטק</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>צד</th><th>שם</th><th>תפקיד / ממשק</th></tr></thead><tbody>
-<tr><td>עתידים</td><td>הדס גנוט</td><td>ראש תחום ליווי ופדגוגיה במטרוטק; תחתיה שתי רכזות</td></tr>
-<tr><td>עתידים</td><td>ימית רייזמן</td><td>רכזת ליווי מוסדות: HIT, העברית, בן גוריון, תל אביב, בר אילן</td></tr>
-<tr><td>עתידים</td><td>שלומית יצחקי</td><td>מנהלת תחום בוגרי חינוך חרדי בעמותה</td></tr>
-<tr><td>יוצאים לשינוי</td><td>אודליה אורון</td><td>רכזת ליווי מוסדות: אריאל, טכניון, בראודה</td></tr>
-<tr><td>יוצאים לשינוי</td><td>דור בן דוד, נעמה צור</td><td>מיון, ועדות, כנס</td></tr>
-    </tbody></table>
-  </div>
-  <div class="info-block">
-    <h3>מטרוטק: נקודות עבודה משותפות לאורך השנה</h3>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>מתי</th><th>מה קורה</th></tr></thead><tbody>
-<tr><td>מרץ</td><td>גאנט מיון + ישיבות החלטה משותפות עם יוצאים לשינוי</td></tr>
-<tr><td>מרץ–אפריל</td><td>2 נציגות מטרוטק בסיירת שיווק · רולאפים ופליירים עם QR ייעודי</td></tr>
-<tr><td>מאי</td><td>מועמד שנרשם דרך עתידים מנותב בסוף הטופס להרשמה של יוצאים לשינוי, ולהפך. לבדוק שנרשם בשתי המערכות ולסנכרן</td></tr>
-<tr><td>יוני–אוגוסט</td><td>ועדת קבלה משותפת · ההודעה למועמד יוצאת ממערכת עתידים</td></tr>
-<tr><td>אוגוסט–ספטמבר</td><td>הסכם דיגיטלי + העברה ליוצאים לשינוי</td></tr>
-<tr><td>אוקטובר</td><td>יחידה נפרדת בכנס הפתיחה: מצגת של הדס, מתנות, תמונת מחזור</td></tr>
-<tr><td>דצמבר</td><td>מפגשי נטוורקינג משותפים במוסדות האקדמיים</td></tr>
-    </tbody></table>
-  </div>
-  <div class="info-block">
-    <h3>סדרת המפגשים המשותפת</h3>
-    <p style="margin:8px 0">הדס ואני יצרנו סדרה של 4 מפגשים בשנה: 2 פרונטליים ו-2 מקוונים, של שני הצוותים. הדגש הוא שני אירועי נטוורקינג בשנה במוסדות האקדמיים. אחד מהם בדצמבר.</p>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="section" id="donors">
-  <div class="section-header">
-    <div class="section-icon ic-mag">💝</div>
-    <h2>שיוכי תורמים וקשרי תורמים</h2>
-  </div>
-
-  <div class="info-block">
-    <h3>מי מי</h3>
-    <table class="eval-table" style="margin-top:8px">
-      <thead><tr><th>שם</th><th>תפקיד</th><th>ממשק</th></tr></thead>
-      <tbody>
-        <tr><td>איילת כרם</td><td>מנהלת קשרי תורמים</td><td>עיתונים עם סיפורי סטודנטים, מפגשי סטודנט-תורם, אירועי נבחרת הנשים</td></tr>
-        <tr><td>אתי לוטן</td><td>גייסת כספים פרילנסרית של העמותה</td><td>הקשר לתורמי הנבחרת, ליווי נבחרת STEP UP, תיאום ציפיות בתחילת שנה ועדכונים שבועיים בתקופת הראיונות</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="info-block">
-    <h3>הקובץ המתכלל — שיוכי תורמים</h3>
-    <p style="font-size:14px;line-height:1.7">קובץ אחד שמרכז את שיוך התורמים לסטודנטים. זה הבסיס לכל מה שקשור למכתבים, לראיונות לעיתון ולמפגשים עם תורמים.</p>
-    <div class="todo">✏️ <strong>להשלים:</strong> קישור לקובץ המתכלל ושם מי מעדכן אותו.</div>
-  </div>
-
-  <div class="info-block">
-    <h3>אירועי נבחרת STEP UP</h3>
+    <h3>אנייר</h3>
     <ul class="fancy-list">
-      <li>מפגש חנוכה של הנבחרת (דצמבר)</li>
-      <li>מפגש נבחרת צ'ק פוינט (28.5, נשים מחזורים כא-כג)</li>
-      <li>אירוע נבחרת בוויקס (דצמבר 2024)</li>
-      <li>את אירועי הנבחרת מתאמים מול אתי לוטן ואיילת כרם</li>
+      <li>אנייר היא מלגת שכר לימוד לסטודנטים מרקעים קשים בטכניון</li>
+      <li>אנחנו כבר לא מקבלים לתכנית סטודנטים כאלה, בגלל כפל זהויות בין התכניות: יש להם מעונות בטכניון, רכזת, פעילויות ועוד</li>
+    </ul>
+    <div class="todo">✏️ <strong>להשלים:</strong> הכללים לסטודנטים מרום ומנהל סטודנטים שהם מועסקים, ומה קורה עם סטודנט שכבר בתכנית ומקבל אנייר.</div>
+  </div>
+  <div class="info-block">
+    <h3>פיס וקרן גרוס</h3>
+    <ul class="fancy-list">
+      <li>שנים א&#x27;-ב&#x27; בדרך כלל ממומנות על ידי פיס, כי ברוב המקרים הן לא מועסקות</li>
+      <li>בפיס מתבצעת בדיקת נדגמים אחת לשנה</li>
+      <li>בגרוס מוגדרים בתחילת השנה כל התנאים וההתאמות לכל מועמד</li>
     </ul>
   </div>
-
   <div class="info-block">
-    <h3>מפגשי תורמים פרונטליים</h3>
-    <p style="font-size:14px;line-height:1.7;margin-bottom:10px">הסטודנטים חתומים בהסכם המשתתף על השתתפות במפגשי תורמים. זה לא רשות, ובכל זאת כדאי להזכיר ולתאם מראש.</p>
-    <div class="process-steps">
-      <div class="process-step"><div class="step-num">1</div><div class="step-content"><p>צוות התורמים (איילת כרם) מעדכן איזה תורם ומתי</p></div></div>
-      <div class="process-step"><div class="step-num">2</div><div class="step-content"><p>בקובץ המתכלל בודקים אילו סטודנטים משויכים לתורם</p></div></div>
-      <div class="process-step"><div class="step-num">3</div><div class="step-content"><p>הרכזות פונות לסטודנטים (ראו התבניות למטה) ומאשרות הגעה</p></div></div>
-      <div class="process-step"><div class="step-num">4</div><div class="step-content"><p>אחרי המפגש: הודעת תודה וחומרים לצוות התורמים</p></div></div>
-    </div>
-    <div class="todo">✏️ התהליך מנוסח כהצעה, כדאי לדייק אותו מול איילת כרם.</div>
+    <h3>הודעה לסטודנטים בתחילת שנה: קרן גרוס</h3>
+    <h3 style="margin-top:14px">נוסח ההודעה</h3><div class="msg-box">אנו נערכים להגשתך לקרן גרוס עבור מלגה מקרן גרוס. ככל שביצעת משיכה מהפיקדון הצבאי בסך 4,000 ₪ ומעלה, ובכדי שנוכל להתחיל את הגשת הבקשה, יש להחזיר למייל זה את המסמכים הבאים:
+1. הערכת מפקד: אישור רשמי
+2. אישור משיכה וסטטוס מפיקדון צבאי
+3. צילום ת.ז. + ספח
+4. אישור ניהול חשבון בנק
+5. אישור לימודים, מודפס מתאריך מסוים
+6. אישור מערכת המסכם סה&quot;כ שעות לימודים, מודפס מתאריך מסוים
+חשוב להדגיש: אין צורך ברישום, הכל מתבצע דרך עתידים לתעשייה.</div>
   </div>
-
   <div class="info-block">
-    <h3>תבניות הודעה</h3>
-    <h4>1. הזמנה לראיון בעיתון התורמים</h4>
-    <button class="copy-btn" onclick="copyMsg(this)">📋 העתקה</button>
-    <div class="msg-box">שלום,
-מחלקת קשרי תורמים בעתידים שמחים להזמין אותך לראיון שיתפרסם בעיתון לתורמים בחודש דצמבר.
-הנה כמה פרטים:
-* הראיון טלפוני. ליסה המראיינת תתקשר אליך לנייד בזמן שיתואם עמך.
-* הראיון נערך בעברית ויתורגם בהמשך על ידי ליסה לאנגלית.
-* הראיון יופיע בעיתון פנימי לתורמים שמיועד לתורמים בלבד ויוצא בגרסה דיגיטלית ומודפסת, ולא יופיע בשום פלטפורמה אחרת.
-* עם אישור הראיון אנא צרפו תמונה עדכנית וטובה שלכם על מנת שתוכל להופיע בעיתון לצד הראיון. על התמונה להיות ישרה (לא תמונת סלפי).
-מצורף עיתון מחודש אוקטובר להתרשמות.</div>
-    <h4>2. בקשה למכתב תודה לתורם</h4>
-    <button class="copy-btn" onclick="copyMsg(this)">📋 העתקה</button>
-    <div class="msg-box">שלום,
-מחלקת קשרי התורמים בעתידים מבקשים שתכיני מכתב תודה לתורמים.
-הנה כמה הנחיות שיעזרו לך:
-* במידה והתורם מחו&quot;ל - על המכתב להיות באנגלית ושם התורם צריך להופיע באיות נכון.
-* על המכתב להיות בפורמט Word בלבד.
-* אנא וודאי שבתוך המכתב יש פירוט לגבי האופן בו התרומה עוזרת לך בלימודים, מאפשרת לך להתקדם ומשפיעה על חייך.
-* אנא וודאי שהמכתב מביע חום והערכה לתורמים.
-* אנא צרפי למכתב (בקובץ Jpeg נפרד) תמונה עדכנית וטובה שלך. על התמונה להיות ישרה (לא סלפי).</div>
-    <p style="font-size:13px;color:var(--muted)">מצורף כדוגמה גיליון אוקטובר 2026 של עיתון התורמים (גיליון 131), כדי שהסטודנטיות יראו איך נראה ראיון.</p>
+    <h3>מענק הצטיידות (2,500 ₪)</h3>
+    <p style="margin:8px 0">במהלך אוקטובר מתבצעת עבודה מול הנהלת חשבונות לפתיחת המענק: הסכמים, אישורי ניהול חשבון בנק ותעודות זהות עם ספחים.</p>
+  </div>
+  <div class="info-block">
+    <h3>סיוע אקדמי</h3>
+    <ul class="fancy-list">
+      <li>סטודנטים בשנים א&#x27;-ב&#x27; זכאים להחזר של עד 600 ₪ בשנה עבור שיעורים פרטיים, מרתונים לימודיים וכדומה</li>
+      <li>אבחון: החזר של עד 800 ₪ לשנים א&#x27;-ב&#x27;</li>
+      <li>הנתונים נגזרים ממערכת דיינמיקס</li>
+    </ul>
+    <p style="margin:8px 0">בדרך כלל ב-10 לחודש דנה שולחת ממשק לתשלום של הסיוע האקדמי והחריגים. תפקיד מנהלת התכנית לוודא, לפני האישור:</p>
+    <ul class="fancy-list">
+      <li>שכל הנכללים בממשק הם סטודנטים משנים א&#x27; וב&#x27;</li>
+      <li>שלמי שיש חריגה (שנה אחרת, חריגה מהסכום וכו&#x27;) היא הוצדקה בוועדת חריגים</li>
+      <li>שיש הצדקה מתועדת לכל חריג, למשל החלטת ועדה או אישור מיוחד</li>
+    </ul>
+    <div class="todo">✏️ <strong>להשלים:</strong> למי מחזירים את האישור אחרי הבדיקה (דנה / מיטל).</div>
+  </div>
+  <div class="info-block">
+    <h3>לוח התשלומים של הסטודנט</h3>
+    <ul class="fancy-list">
+      <li>לוח התשלומים הוא קובץ אקסל שבו רשומים גם קיזוזי פיס או גרוס</li>
+      <li>צבע כחול בטבלה: דמי קיום שמגולמים בסכום ה-10,000 ₪ שמתקבלים מפיס ביולי. הם לא מתקבלים לפי הלוגיקה הרגילה (אחת לחודשיים) אלא בפעימה מרוכזת אחת ביולי</li>
+      <li>צבע סגול: תשלומים שמתקבלים מקרן חיצונית ישירות לחשבון הבנק של הסטודנט</li>
+      <li>לא כל לוחות התשלומים דומים. הם תלויים במקורות המימון של כל תוכנית וסטודנט</li>
+    </ul>
+    <div class="todo">✏️ <strong>להשלים:</strong> קובץ לוח התשלומים לדוגמה (פיס/גרוס).</div>
   </div>
 </section>
 
@@ -1955,6 +1756,223 @@ html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{backgro
       <li>תמיכה לסטודנטים ולצוות: <a href="mailto:Helpdesk.gool@gmail.com" style="color:var(--cyan)">Helpdesk.gool@gmail.com</a></li>
     </ul>
     <p style="margin:8px 0"><strong>ניהול הקודים מול הסטודנטים:</strong> הרכזות מנהלות את הקודים מול הסטודנטים. חלקן נותנות לסטודנט אחר לנהל את זה בהתנדבות.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="donors">
+  <div class="section-header">
+    <div class="section-icon ic-mag">💝</div>
+    <h2>שיוכי תורמים וקשרי תורמים</h2>
+  </div>
+
+  <div class="info-block">
+    <h3>מי מי</h3>
+    <table class="eval-table" style="margin-top:8px">
+      <thead><tr><th>שם</th><th>תפקיד</th><th>ממשק</th></tr></thead>
+      <tbody>
+        <tr><td>איילת כרם</td><td>מנהלת קשרי תורמים</td><td>עיתונים עם סיפורי סטודנטים, מפגשי סטודנט-תורם, אירועי נבחרת הנשים</td></tr>
+        <tr><td>אתי לוטן</td><td>גייסת כספים פרילנסרית של העמותה</td><td>הקשר לתורמי הנבחרת, ליווי נבחרת STEP UP, תיאום ציפיות בתחילת שנה ועדכונים שבועיים בתקופת הראיונות</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-block">
+    <h3>הקובץ המתכלל — שיוכי תורמים</h3>
+    <p style="font-size:14px;line-height:1.7">קובץ אחד שמרכז את שיוך התורמים לסטודנטים. זה הבסיס לכל מה שקשור למכתבים, לראיונות לעיתון ולמפגשים עם תורמים.</p>
+    <div class="todo">✏️ <strong>להשלים:</strong> קישור לקובץ המתכלל ושם מי מעדכן אותו.</div>
+  </div>
+
+  <div class="info-block">
+    <h3>אירועי נבחרת STEP UP</h3>
+    <ul class="fancy-list">
+      <li>מפגש חנוכה של הנבחרת (דצמבר)</li>
+      <li>מפגש נבחרת צ'ק פוינט (28.5, נשים מחזורים כא-כג)</li>
+      <li>אירוע נבחרת בוויקס (דצמבר 2024)</li>
+      <li>את אירועי הנבחרת מתאמים מול אתי לוטן ואיילת כרם</li>
+    </ul>
+  </div>
+
+  <div class="info-block">
+    <h3>מפגשי תורמים פרונטליים</h3>
+    <p style="font-size:14px;line-height:1.7;margin-bottom:10px">הסטודנטים חתומים בהסכם המשתתף על השתתפות במפגשי תורמים. זה לא רשות, ובכל זאת כדאי להזכיר ולתאם מראש.</p>
+    <div class="process-steps">
+      <div class="process-step"><div class="step-num">1</div><div class="step-content"><p>צוות התורמים (איילת כרם) מעדכן איזה תורם ומתי</p></div></div>
+      <div class="process-step"><div class="step-num">2</div><div class="step-content"><p>בקובץ המתכלל בודקים אילו סטודנטים משויכים לתורם</p></div></div>
+      <div class="process-step"><div class="step-num">3</div><div class="step-content"><p>הרכזות פונות לסטודנטים (ראו התבניות למטה) ומאשרות הגעה</p></div></div>
+      <div class="process-step"><div class="step-num">4</div><div class="step-content"><p>אחרי המפגש: הודעת תודה וחומרים לצוות התורמים</p></div></div>
+    </div>
+    <div class="todo">✏️ התהליך מנוסח כהצעה, כדאי לדייק אותו מול איילת כרם.</div>
+  </div>
+
+  <div class="info-block">
+    <h3>תבניות הודעה</h3>
+    <h4>1. הזמנה לראיון בעיתון התורמים</h4>
+    <button class="copy-btn" onclick="copyMsg(this)">📋 העתקה</button>
+    <div class="msg-box">שלום,
+מחלקת קשרי תורמים בעתידים שמחים להזמין אותך לראיון שיתפרסם בעיתון לתורמים בחודש דצמבר.
+הנה כמה פרטים:
+* הראיון טלפוני. ליסה המראיינת תתקשר אליך לנייד בזמן שיתואם עמך.
+* הראיון נערך בעברית ויתורגם בהמשך על ידי ליסה לאנגלית.
+* הראיון יופיע בעיתון פנימי לתורמים שמיועד לתורמים בלבד ויוצא בגרסה דיגיטלית ומודפסת, ולא יופיע בשום פלטפורמה אחרת.
+* עם אישור הראיון אנא צרפו תמונה עדכנית וטובה שלכם על מנת שתוכל להופיע בעיתון לצד הראיון. על התמונה להיות ישרה (לא תמונת סלפי).
+מצורף עיתון מחודש אוקטובר להתרשמות.</div>
+    <h4>2. בקשה למכתב תודה לתורם</h4>
+    <button class="copy-btn" onclick="copyMsg(this)">📋 העתקה</button>
+    <div class="msg-box">שלום,
+מחלקת קשרי התורמים בעתידים מבקשים שתכיני מכתב תודה לתורמים.
+הנה כמה הנחיות שיעזרו לך:
+* במידה והתורם מחו&quot;ל - על המכתב להיות באנגלית ושם התורם צריך להופיע באיות נכון.
+* על המכתב להיות בפורמט Word בלבד.
+* אנא וודאי שבתוך המכתב יש פירוט לגבי האופן בו התרומה עוזרת לך בלימודים, מאפשרת לך להתקדם ומשפיעה על חייך.
+* אנא וודאי שהמכתב מביע חום והערכה לתורמים.
+* אנא צרפי למכתב (בקובץ Jpeg נפרד) תמונה עדכנית וטובה שלך. על התמונה להיות ישרה (לא סלפי).</div>
+    <p style="font-size:13px;color:var(--muted)">מצורף כדוגמה גיליון אוקטובר 2026 של עיתון התורמים (גיליון 131), כדי שהסטודנטיות יראו איך נראה ראיון.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="hiring">
+  <div class="section-header">
+    <div class="section-icon ic-mag">🧑‍💼</div>
+    <h2>קליטת עובד: גיוס, הגדרת תפקיד וקליטה</h2>
+  </div>
+  <div class="info-block">
+    <p style="margin:8px 0">התהליך כשצריך לגייס רכזת או רכז חדש, או להחליף רכזת: מהחלטה ועד חפיפה וקליטה בצוות.</p>
+  </div>
+  <div class="info-block">
+    <h3>הגדרת התפקיד: רכז.ת ליווי סטודנטים (תפקיד שטח)</h3>
+    <p style="margin:8px 0">רכז.ת הסטודנטים אחראי.ת על ליווי הסטודנטים להצלחה בלימודי הנדסה או מדעים ועל שילובם במשרות סטודנט בחברות מתאימות: תמיכה אישית, הנחיה קבוצתית וסיוע בהתמודדות עם אתגרים. הרכז.ת מעורב.ת גם במיון המועמדים, בראיונות ובתכנית הפדגוגית החוץ-אקדמית, ושומר.ת על קשר עם המוסדות האקדמיים.</p>
+    <ul class="fancy-list">
+      <li>ליווי הסטודנטים להצלחה בלימודים ובהשתלבות במשרות סטודנט</li>
+      <li>מענים כלכליים ואישיים במסגרת האפשרויות בעמותה ובקרב שותפים, בהתאם למעקב ציונים וביצוע שעות התנדבות</li>
+      <li>מעורבות בגיוס והובלת מיון המועמדים: ראיונות, מיון על בסיס טופס הרשמה, ערוצי תקשורת לגיוס מועמדים</li>
+      <li>השתתפות בתכנון ובהוצאה לפועל של התכנית הפדגוגית החוץ-אקדמית</li>
+      <li>שימור קשר שוטף עם נציגי המוסדות האקדמיים</li>
+      <li>פעילויות שיווק כחלק מפתיחת מחזור: ירידי מלגות ולימודים, כנסי משתחררים, רשתות חברתיות</li>
+      <li>השתתפות בכתיבת תכנית עבודה שנתית וגאנט פעילות, בחיבור לגיוס התורמים של העמותה</li>
+    </ul>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>נושא</th><th>מה נדרש</th></tr></thead><tbody>
+<tr><td>מאפיינים אישיים</td><td>יחסי אנוש מעולים; רגישות והתאמת מענים במצבים מורכבים; אחריות, שקיפות ועבודה עצמאית; הבעה טובה בעל פה ובכתב; תכנון, ירידה לפרטים וריבוי משימות; גמישות; אוריינטציה דיגיטלית טובה מאוד</td></tr>
+<tr><td>ניסיון</td><td>חובה: ליווי אישי וקבוצתי. יתרון: ליווי סטודנטים, הכרות עם שוק העבודה ב-STEM והשמות, עבודה עם מוסדות אקדמיים</td></tr>
+<tr><td>דרישות טכניות</td><td>אוריינטציה דיגיטלית, רישיון נהיגה</td></tr>
+<tr><td>פרטי משרה</td><td>משרה מלאה, עבודה היברדית (בית, משרדי העמותה, המוסדות), רכב צמוד</td></tr>
+<tr><td>כפיפות</td><td>ישירה ומקצועית למנהלת התכנית (כולל משוב שנתי, פיתוח מקצועי, שכר ותגמולים)</td></tr>
+    </tbody></table>
+    <p style="margin:8px 0">ממשקים עיקריים של התפקיד: רכזות הסטודנטים המקבילות, יחידת הכספים והתפעול, יחידת קשרי מעסיקים והשמה, רכזת המועמדים, קשרי תורמים, נציגי המוסדות האקדמיים, ורכזי עתידים מתכניות מקבילות במוסדות.</p>
+  </div>
+  <div class="info-block">
+    <h3>תהליך הגיוס</h3>
+    <ol style="padding-right:22px;line-height:1.9;font-size:14px">
+      <li>אישור תקן: מול לטם (מנהל היחידה)</li>
+      <li>הגדרת התפקיד: עדכון תיאור התפקיד שלמעלה לפי הצורך (אזור, מוסדות)</li>
+      <li>העבודה מול ענת ממשאבי אנוש: הגיוס נעשה בעבודה משותפת עם ענת ממשאבי אנוש (חלוקת העבודה המדויקת תושלם בתיבה למטה)</li>
+      <li>ראיונות: סינון ראשוני, ראיון מקצועי עם מנהלת התכנית, ושיחה עם מנהל היחידה</li>
+      <li>קבלת החלטה והצעה, דרך משאבי אנוש</li>
+      <li>חפיפה: תכנית חפיפה לעובדת החדשה, בהובלת הרכזת היוצאת או מנהלת התכנית</li>
+    </ol>
+    <div class="todo">✏️ <strong>להשלים:</strong> פירוט העבודה מול ענת: שם משפחה ופרטי קשר, אילו שלבים היא מבצעת ואילו המנהלת, איפה המשרה מתפרסמת, ומי בצוות הראיונות.</div>
+  </div>
+  <div class="info-block">
+    <h3>קליטת העובד החדש</h3>
+    <ol style="padding-right:22px;line-height:1.9;font-size:14px">
+      <li>מחברת חפיפה לעובד נכנס: תיק החפיפה של עתידים לתעשייה ולהייטק. כולל צ&#x27;ק-ליסט לשבוע הראשון, פגישות היכרות, תיאור התפקיד, לוח שנה, תשלומים, ועדות, שיחות אישיות, מערכת המידע וקהילות ווטסאפ</li>
+      <li>ציוד וגישות: מחשב, פלאפון, רכב צמוד, הרשאות במערכות, קבוצות ווטסאפ ותיבת דואר (בתיאום עם התפעול)</li>
+      <li>הכנסת זימון יום הולדת של העובד ליומן של היחידה</li>
+      <li>פגישות היכרות עם בעלי התפקידים, שבועיים-שלושה אחרי הכניסה לתפקיד</li>
+    </ol>
+    <ul class="fancy-list">
+      <li><a href="https://atidim-1.github.io/white-onboarding-atidim/" target="_blank" style="color:var(--cyan);font-weight:600">🔗 תיק חפיפה לעובד נכנס (אתר)</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="leaver">
+  <div class="section-header">
+    <div class="section-icon ic-lime">👋</div>
+    <h2>נוהל עובד עוזב</h2>
+  </div>
+  <div class="info-block">
+    <p style="margin:8px 0">מה עושים כשרכזת או עובד בצוות מסיימים את תפקידם, כדי שלא יישאר ציוד פתוח, ושהידע לא ילך איתם.</p>
+    <ol style="padding-right:22px;line-height:1.9;font-size:14px">
+      <li>החזרת מכשירים: לוודא שהוחזרו הפלאפון והמחשב הנייד, וכל ציוד אחר שנמסר. התיאום מול קרן רוזנצוויג (תפעול ורכש)</li>
+      <li>החזרת רכב: לוודא שהרכב הצמוד הוחזר. התיאום מול קרן רוזנצוויג</li>
+      <li>פלאפון: החזרת המכשיר וסגירת הקו או העברתו, בתיאום עם התפעול</li>
+      <li>מילוי מחברת חפיפה: העובד העוזב עובר על מחברת החפיפה של התפקיד ומתאים אותה: המוסדות שלו, אנשי הקשר, הסטודנטים, קישורים ועדכונים שוטפים. לשם כך יש תבנית וורד להורדה ולמילוי (למטה)</li>
+      <li>מסירת גישות: סגירת הרשאות במערכות, SharePoint, קבוצות ווטסאפ ותיבת הדואר, והעברת הבעלות על קבצים</li>
+      <li>הסרת זימון יום ההולדת של העובד מיומן היחידה</li>
+      <li>שיחת סיום: סיכום פתוחים ותודה, לפני היום האחרון</li>
+    </ol>
+    <p style="margin:10px 0"><a href="leaver_handover_template.docx" download style="color:var(--cyan);font-weight:700">📎 תבנית וורד למילוי: חפיפת רכזת עוזבת</a></p>
+    <div class="todo">✏️ <strong>להשלים:</strong> טופס סיום העסקה של העמותה, מי מנהל את הרשימה (התכנית או משאבי אנוש), והמועד האחרון להחזרת ציוד.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="partners">
+  <div class="section-header">
+    <div class="section-icon ic-cyan">🧩</div>
+    <h2>שותפויות: הכרם ומטרוטק</h2>
+  </div>
+  <div class="info-block">
+    <h3>הכרם: שותפות פנימית עם תכנית שירות לאומי לנשים דרוזיות</h3>
+    <p style="margin:8px 0">הכרם היא תכנית שירות לאומי בטחוני, בשיתוף משרד הביטחון, לנשים דרוזיות בדלית אל כרמל, עם דגש על תפקידי טכנולוגיה (חומרה ותוכנה). המטרה: לקלוט את הבנות בתום השירות אל תכניות עתידים, ובהן עתידים לתעשייה ולהייטק.</p>
+    <p style="margin:8px 0">השותפות עדיין בהקמה. הכיוון: קליטת הבנות (כולל מיון), מעקב אחריהן, ושילובן בהתנדבות בתכנית הכרם כסטודנטיות בעתידים לתעשייה ולהייטק. קולטים בנות בלבד, במסגרת הפרופיל של עתידים, עם מידה של גמישות.</p>
+  </div>
+  <div class="info-block">
+    <h3>אנשי קשר: הכרם</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>שם</th><th>טלפון</th><th>תפקיד</th></tr></thead><tbody>
+<tr><td>הילה פרץ</td><td>052-4454445</td><td>אשת קשר בשותפות הכרם</td></tr>
+<tr><td>הגר אהרון</td><td>054-3565565</td><td>אשת קשר בשותפות הכרם</td></tr>
+    </tbody></table>
+    <ul class="fancy-list">
+      <li>אירועים משותפים בנבחרת STEP UP (למשל אירוע נבחרת בוויקס, דצמבר 2024)</li>
+      <li>כל שנה: שיחה עם הכרם לגבי המועמדות למחזור הקרוב</li>
+      <li>יעד תמהיל: 6.5% בני העדה הדרוזית (כ-15 משתתפים)</li>
+    </ul>
+    <p style="margin:8px 0">בנות הכרם עוברות את אותו תהליך קליטה כמו כל משתתף בתכנית (הרשמה, מיון, ועדת קבלה).</p>
+  </div>
+  <div class="info-block">
+    <h3>מטרוטק: בוגרי חינוך חרדי, יחד עם יוצאים לשינוי</h3>
+    <p style="margin:8px 0">מטרוטק היא שותפות עם עמותת יוצאים לשינוי. הבוגרים נקלטים בעתידים לתעשייה ולהייטק במודל תשלום שונה (גבוה יותר), ושכר הלימוד שלהם משולם על ידי עתידים. הם משתתפים גם בתוכן החוץ-אקדמי: סיורים, מפגשים מוסדיים וסדנאות. נספרים בנפרד ממסלול עתידים הרגיל.</p>
+    <ul class="fancy-list">
+      <li>בניית מאגר מענים, קבוצות חשיבה, מפגשי סטודנטים וחיבור לספקים</li>
+      <li>דיוק המענים לסטודנטים לאורך השנה</li>
+      <li>שיווק משותף לקראת פתיחת מחזור</li>
+      <li>יעד תמהיל: כ-45 משתתפים</li>
+      <li>דגש מאתי לוטן: חרדים רק עם שירות צבאי או פטור רפואי אמיתי</li>
+    </ul>
+  </div>
+  <div class="info-block">
+    <h3>אנשי קשר: מטרוטק</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>צד</th><th>שם</th><th>תפקיד / ממשק</th></tr></thead><tbody>
+<tr><td>עתידים</td><td>הדס גנוט</td><td>ראש תחום ליווי ופדגוגיה במטרוטק; תחתיה שתי רכזות</td></tr>
+<tr><td>עתידים</td><td>ימית רייזמן</td><td>רכזת ליווי מוסדות: HIT, העברית, בן גוריון, תל אביב, בר אילן</td></tr>
+<tr><td>עתידים</td><td>שלומית יצחקי</td><td>מנהלת תחום בוגרי חינוך חרדי בעמותה</td></tr>
+<tr><td>יוצאים לשינוי</td><td>אודליה אורון</td><td>רכזת ליווי מוסדות: אריאל, טכניון, בראודה</td></tr>
+<tr><td>יוצאים לשינוי</td><td>דור בן דוד, נעמה צור</td><td>מיון, ועדות, כנס</td></tr>
+    </tbody></table>
+  </div>
+  <div class="info-block">
+    <h3>מטרוטק: נקודות עבודה משותפות לאורך השנה</h3>
+    <table class="eval-table" style="margin-top:8px"><thead><tr><th>מתי</th><th>מה קורה</th></tr></thead><tbody>
+<tr><td>מרץ</td><td>גאנט מיון + ישיבות החלטה משותפות עם יוצאים לשינוי</td></tr>
+<tr><td>מרץ–אפריל</td><td>2 נציגות מטרוטק בסיירת שיווק · רולאפים ופליירים עם QR ייעודי</td></tr>
+<tr><td>מאי</td><td>מועמד שנרשם דרך עתידים מנותב בסוף הטופס להרשמה של יוצאים לשינוי, ולהפך. לבדוק שנרשם בשתי המערכות ולסנכרן</td></tr>
+<tr><td>יוני–אוגוסט</td><td>ועדת קבלה משותפת · ההודעה למועמד יוצאת ממערכת עתידים</td></tr>
+<tr><td>אוגוסט–ספטמבר</td><td>הסכם דיגיטלי + העברה ליוצאים לשינוי</td></tr>
+<tr><td>אוקטובר</td><td>יחידה נפרדת בכנס הפתיחה: מצגת של הדס, מתנות, תמונת מחזור</td></tr>
+<tr><td>דצמבר</td><td>מפגשי נטוורקינג משותפים במוסדות האקדמיים</td></tr>
+    </tbody></table>
+  </div>
+  <div class="info-block">
+    <h3>סדרת המפגשים המשותפת</h3>
+    <p style="margin:8px 0">הדס ואני יצרנו סדרה של 4 מפגשים בשנה: 2 פרונטליים ו-2 מקוונים, של שני הצוותים. הדגש הוא שני אירועי נטוורקינג בשנה במוסדות האקדמיים. אחד מהם בדצמבר.</p>
   </div>
 </section>
 
@@ -2286,15 +2304,45 @@ render();
     t.parentNode.insertBefore(w,t); w.appendChild(t);
   });
   (function(){
-    var secs=Array.prototype.slice.call(document.querySelectorAll("main .section[id], .section[id]"));
+    var secs=Array.prototype.slice.call(document.querySelectorAll(".section[id]"));
     var rail=document.createElement("nav"); rail.id="rail"; rail.setAttribute("aria-label","ניווט בין פרקים");
-    var items=document.querySelectorAll(".toc-item"), map={};
-    Array.prototype.forEach.call(items,function(it){var a=document.createElement("a"); a.href=it.getAttribute("href"); a.textContent=it.textContent; rail.appendChild(a); map[a.getAttribute("href").slice(1)]=a;
-      a.addEventListener("click",function(){ if(window.innerWidth<1280) rail.classList.remove("open"); });});
+    var map={}, subs={}, lastG=null;
+    Array.prototype.forEach.call(document.querySelectorAll(".toc-item"),function(it){
+      var id=it.getAttribute("href").slice(1), sec=document.getElementById(id); if(!sec) return;
+      var g=it.getAttribute("data-g");
+      if(g){var gh=document.createElement("div"); gh.className="rg"; gh.textContent=g; rail.appendChild(gh);}
+      var a=document.createElement("a"); a.href="#"+id; a.className="rc"; a.textContent=it.textContent; rail.appendChild(a); map[id]=a;
+      var sl=document.createElement("div"); sl.className="rs"; var n=0;
+      Array.prototype.forEach.call(sec.querySelectorAll("h3"),function(h){
+        if(h.closest("details")) return; if(!h.id) h.id=id+"-s"+(n++);
+        var s=document.createElement("a"); s.href="#"+h.id; s.textContent=h.textContent; sl.appendChild(s); });
+      rail.appendChild(sl); subs[id]=sl;
+    });
     document.body.appendChild(rail);
     var rb=document.createElement("button"); rb.id="railBtn"; rb.type="button"; rb.textContent="☰ פרקים"; rb.onclick=function(){rail.classList.toggle("open");}; document.body.appendChild(rb);
-    function spy(){var cur=null,y=window.scrollY+140; secs.forEach(function(s){if(s.offsetTop<=y) cur=s.id;}); Object.keys(map).forEach(function(k){map[k].classList.toggle("on",k===cur);}); if(cur&&map[cur]&&rail.scrollHeight>rail.clientHeight){var a=map[cur]; rail.scrollTop=a.offsetTop-rail.clientHeight/2;}}
+    rail.addEventListener("click",function(ev){var a=ev.target.closest("a"); if(!a) return; ev.preventDefault(); var t=document.getElementById(a.getAttribute("href").slice(1)); if(t){window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-120,behavior:"smooth"});} if(window.innerWidth<1280) rail.classList.remove("open");});
+    var hs=[]; secs.forEach(function(s){Array.prototype.forEach.call(s.querySelectorAll("h3"),function(h){if(!h.closest("details")) hs.push(h);});});
+    function spy(){var y=window.scrollY+100,cur=null; secs.forEach(function(s){if(s.getBoundingClientRect().top+window.scrollY<=y) cur=s.id;});
+      Object.keys(map).forEach(function(k){var on=k===cur; map[k].classList.toggle("on",on); subs[k].classList.toggle("show",on);});
+      var curH=null; hs.forEach(function(h){if(h.getBoundingClientRect().top+window.scrollY<=y) curH=h.id;});
+      Array.prototype.forEach.call(rail.querySelectorAll(".rs a"),function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+curH);});
+      if(cur&&map[cur]){var a=rail.querySelector(".rs.show a.on")||map[cur]; var r=a.getBoundingClientRect(),rr=rail.getBoundingClientRect(); if(r.top<rr.top+30||r.bottom>rr.bottom-30) rail.scrollTop+= r.top-rr.top-rr.height/2;}}
     window.addEventListener("scroll",spy,{passive:true}); spy();
+    /* search */
+    var bar=document.createElement("div"); bar.id="sbar"; bar.innerHTML='<input id="sq" type="search" placeholder="🔍 חיפוש במחברת (סיוע אקדמי, הקפאות, GOOL...)" autocomplete="off"><div id="sres"></div>'; document.body.appendChild(bar);
+    var idx=[]; secs.forEach(function(s){var ch=(document.querySelector('.toc-item[href="#'+s.id+'"]')||{}).textContent||s.id;
+      Array.prototype.forEach.call(s.querySelectorAll(".info-block, details.acc"),function(b){ if(b.parentNode.closest("details")&&b.tagName!=="DETAILS") return;
+        var h=b.querySelector("h3,summary"); idx.push({ch:ch,h:h?h.textContent.trim():"",el:h||b,t:b.textContent.replace(/\s+/g," ")});});});
+    var q=document.getElementById("sq"),res=document.getElementById("sres");
+    function go(el){var d=el; while(d){ if(d.tagName==="DETAILS") d.open=true; d=d.parentElement;} window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-120,behavior:"smooth"}); el.classList.add("flash"); setTimeout(function(){el.classList.remove("flash");},2200);}
+    q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(); res.innerHTML=""; if(v.length<2){res.style.display="none";return;}
+      var out=[]; idx.forEach(function(r){var i=r.t.toLowerCase().indexOf(v), hh=r.h.toLowerCase().indexOf(v)>=0; if(i>=0||hh) out.push({r:r,i:i,hh:hh});});
+      out.sort(function(a,b){return (b.hh?1:0)-(a.hh?1:0);}); out=out.slice(0,12);
+      if(!out.length){res.innerHTML='<div class="sr">לא נמצאו תוצאות</div>';} 
+      out.forEach(function(o){var d=document.createElement("div"); d.className="sr"; var sn=o.i>=0?o.r.t.substr(Math.max(0,o.i-35),110):""; d.innerHTML="<b></b><span></span><small></small>"; d.children[0].textContent=o.r.ch+" › "+o.r.h; d.children[2].textContent=sn; d.onclick=function(){res.style.display="none"; go(o.r.el);}; res.appendChild(d);});
+      res.style.display="block";});
+    document.addEventListener("click",function(ev){if(!bar.contains(ev.target)) res.style.display="none";});
+    document.addEventListener("keydown",function(ev){if(ev.key==="/"&&document.activeElement.tagName!=="INPUT"){ev.preventDefault();q.focus();}});
   })();
   Array.prototype.forEach.call(document.querySelectorAll(".chk"),function(box){
     var id="atidim_chk_"+box.getAttribute("data-id"), rows=box.querySelectorAll("input"), st={};
