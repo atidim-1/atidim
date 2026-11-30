@@ -232,6 +232,8 @@ ul.fancy-list li { padding: 7px 20px 7px 0; }
 
 
 
+
+
 /* ═════ calendar panel ═════ */
 .cal-help { font-size: 13px; color: var(--muted); line-height: 1.6; }
 .cal-months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0; }
@@ -709,26 +711,24 @@ html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{backgro
 <tr><td>צוות</td><td>ישיבת צוות אחת לשבועיים · הכשרת AI</td></tr>
 <tr><td>מנוחה</td><td>זמן המנוחה היחיד בשנה</td></tr>
     </tbody></table>
-    <details class="acc"><summary>משימות המנהלת בחודשים ינואר-מרץ, שיש להעביר למחליפה (חופשת לידה)</summary><div class="acc-body">
     <p style="margin:8px 0">נגזר מהיומן השנתי של המחברת. המשימות האלה בדרך כלל על המנהלת, ובתקופה שהיא בחופשת לידה צריך להחליט מי מבצע אותן.</p>
-    <table class="eval-table" style="margin-top:8px"><thead><tr><th>מתי</th><th>משימה</th><th>בקצרה</th></tr></thead><tbody>
-<tr><td>5.1</td><td>תשלום שני ל-GOOL</td><td>הפעימה השנייה של ההצעה, באישור מול לטם ואלירן</td></tr>
-<tr><td>10 בכל חודש</td><td>בדיקת ממשק סיוע אקדמי וחריגים</td><td>ממשק מדנה: לוודא שכולם משנים א&#x27;-ב&#x27; ושכל חריגה הוצדקה בוועדת חריגים</td></tr>
-<tr><td>10.1</td><td>פעימת תשלום ינואר</td><td>לוודא עמידה בהתנדבות (12/60) ובציונים</td></tr>
-<tr><td>15.1</td><td>תכנון קמפיין גיוס</td><td>מסרים, ניתוח השנה הקודמת, סיירת שיווק</td></tr>
-<tr><td>20.1</td><td>משוב אמצע שנה לרכזות</td><td>טופס הערכה לרכזת וטופס הכנה לעובדת</td></tr>
-<tr><td>פברואר</td><td>גיוס סיירת שיווק</td><td>נציג מכל מוסד, כולל נציגות מטרוטק</td></tr>
-<tr><td>פברואר</td><td>הכשרות צוות</td><td>ישיבות צוות בתדירות גבוהה יותר</td></tr>
-<tr><td>5.3</td><td>סגירת קמפיין וגאנט מיון ותשתיות</td><td>לפני תחילת העבודה על ההרשמה</td></tr>
-<tr><td>8.3</td><td>פגישת סטטוס ציונים והתנדבות עם מיטל</td><td>חודש לפני פעימת אפריל</td></tr>
-<tr><td>10.3</td><td>ישיבות החלטה עם יוצאים לשינוי (מטרוטק)</td><td>מחזור חדש</td></tr>
-<tr><td>12.3</td><td>פגישה עם שלי, הדר מדמוני ויונה</td><td>אחת לשבועיים בתקופת הקמפיין</td></tr>
-<tr><td>15.3</td><td>תחילת תזכורות לגליונות ציונים סמסטר א&#x27;</td><td>הצוות שולח, דנה מוציאה פלט ציונים והתנדבות</td></tr>
-<tr><td>20.3</td><td>בדיקת סטטוס מוקפאים (רבעונית)</td><td>מה מצבם, האם חוזרים, והאם כולם הוקפאו במערכת</td></tr>
-<tr><td>25.3</td><td>הפצת שאלון מחקר אמצע</td><td>יעד: 95% מילוי</td></tr>
-    </tbody></table>
+    <details class="acc"><summary>משימות המנהלת בינואר-מרץ (חופשת לידה): רשימה לסימון <span class="chk-count" data-for="jan_mar_cover"></span></summary><div class="acc-body"><div class="chk" data-id="jan_mar_cover">
+      <label class="chk-row"><input type="checkbox" data-i="0"><span class="chk-t">תשלום שני ל-GOOL</span><span class="chk-m">5.1 · הפעימה השנייה של ההצעה, באישור מול לטם ואלירן</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="1"><span class="chk-t">בדיקת ממשק סיוע אקדמי וחריגים</span><span class="chk-m">10 בכל חודש · ממשק מדנה: לוודא שכולם משנים א&#x27;-ב&#x27; ושכל חריגה הוצדקה בוועדת חריגים</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="2"><span class="chk-t">פעימת תשלום ינואר</span><span class="chk-m">10.1 · לוודא עמידה בהתנדבות (12/60) ובציונים</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="3"><span class="chk-t">תכנון קמפיין גיוס</span><span class="chk-m">15.1 · מסרים, ניתוח השנה הקודמת, סיירת שיווק</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="4"><span class="chk-t">משוב אמצע שנה לרכזות</span><span class="chk-m">20.1 · טופס הערכה לרכזת וטופס הכנה לעובדת</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="5"><span class="chk-t">גיוס סיירת שיווק</span><span class="chk-m">פברואר · נציג מכל מוסד, כולל נציגות מטרוטק</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="6"><span class="chk-t">הכשרות צוות</span><span class="chk-m">פברואר · ישיבות צוות בתדירות גבוהה יותר</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="7"><span class="chk-t">סגירת קמפיין וגאנט מיון ותשתיות</span><span class="chk-m">5.3 · לפני תחילת העבודה על ההרשמה</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="8"><span class="chk-t">פגישת סטטוס ציונים והתנדבות עם מיטל</span><span class="chk-m">8.3 · חודש לפני פעימת אפריל</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="9"><span class="chk-t">ישיבות החלטה עם יוצאים לשינוי (מטרוטק)</span><span class="chk-m">10.3 · מחזור חדש</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="10"><span class="chk-t">פגישה עם שלי, הדר מדמוני ויונה</span><span class="chk-m">12.3 · אחת לשבועיים בתקופת הקמפיין</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="11"><span class="chk-t">תחילת תזכורות לגליונות ציונים סמסטר א&#x27;</span><span class="chk-m">15.3 · הצוות שולח, דנה מוציאה פלט ציונים והתנדבות</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="12"><span class="chk-t">בדיקת סטטוס מוקפאים (רבעונית)</span><span class="chk-m">20.3 · מה מצבם, האם חוזרים, והאם כולם הוקפאו במערכת</span></label>
+      <label class="chk-row"><input type="checkbox" data-i="13"><span class="chk-t">הפצת שאלון מחקר אמצע</span><span class="chk-m">25.3 · יעד: 95% מילוי</span></label>
+    </div><button type="button" class="chk-reset" data-for="jan_mar_cover">איפוס</button></div></details>
     <div class="todo">✏️ <strong>להשלים:</strong> מי מחליפה את המנהלת בכל משימה בזמן חופשת הלידה (מחליפה / לטם / רכזת), ובאילו משימות אפשר לדחות.</div>
-    </div></details>
   </div>
 </section>
 
@@ -948,7 +948,7 @@ html[data-theme="light"] details.acc,html[data-theme="light"] .step-card{backgro
   </div>
   <div class="info-block">
     <h3>צ&#x27;קליסט הכנות לפני פתיחת ההרשמה (יעד: הכל מוכן עד פסח)</h3>
-    <details class="acc"><summary>צ'קליסט אינטראקטיבי <span class="chk-count" data-for="open_prep"></span></summary><div class="acc-body"><div class="chk" data-id="open_prep">
+    <details class="acc"><summary>צ&#x27;קליסט אינטראקטיבי <span class="chk-count" data-for="open_prep"></span></summary><div class="acc-body"><div class="chk" data-id="open_prep">
       <label class="chk-row"><input type="checkbox" data-i="0"><span class="chk-t">עדכון עמוד הנחיתה וטופס ההרשמה (בעיקר תאריכים ושנת מחזור)</span><span class="chk-m">שיווק, מערכות מידע · מרץ</span></label>
       <label class="chk-row"><input type="checkbox" data-i="1"><span class="chk-t">עדכון נוסח המיילים האוטומטיים לאורך התהליך</span><span class="chk-m">מערכות מידע · מרץ</span></label>
       <label class="chk-row"><input type="checkbox" data-i="2"><span class="chk-t">עדכון מסמכים שמצורפים למייל הקבלה: אודות התכנית, נוהל התנדבות, תיאום ציפיות</span><span class="chk-m">מנהלת · מרץ</span></label>
